@@ -167,6 +167,15 @@ const FullDay = () => {
                 <p className="text-muted-foreground text-sm mt-4">
                   *Return training is subject to availability and must be booked in advance.
                 </p>
+                <div className="flex items-start gap-2 bg-primary/10 border border-primary/30 rounded-lg p-3 mt-4">
+                  <Clock className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                  <p className="text-foreground text-xs">
+                    This course includes Free Returns.{" "}
+                    <Link to="/free-return-policy" className="text-primary underline">
+                      Read the Return for Free Policy
+                    </Link>
+                  </p>
+                </div>
               </div>
 
               {/* Image */}
