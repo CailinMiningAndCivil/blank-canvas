@@ -1,3 +1,4 @@
+import { decorateBookingUrl } from "@/lib/bookingTracking";
 import { Layout } from "@/components/layout/Layout";
 import { SEO } from "@/components/SEO";
 import { serviceSchema } from "@/lib/schemas";
@@ -157,14 +158,12 @@ const Roller = () => {
                     </p>
                   </div>
                 )}
-                <Button variant={option.highlight ? "hero" : "outline"} className="w-full" onClick={() => {
-                  if (option.title === "RPL Assessment") {
-                    window.location.href = "/rpl#rpl-form";
-                  } else {
-                    window.open(option.bookingUrl, '_blank');
-                  }
-                }}>
-                  Book Now
+                <Button asChild variant={option.highlight ? "hero" : "outline"} className="w-full">
+                  {option.title === "RPL Assessment" ? (
+                    <a href="/rpl#rpl-form">Book Now</a>
+                  ) : (
+                    <a href={decorateBookingUrl(option.bookingUrl)} target="_blank" rel="noopener">Book Now</a>
+                  )}
                 </Button>
               </div>
             ))}

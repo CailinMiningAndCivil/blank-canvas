@@ -1,3 +1,4 @@
+import { decorateBookingUrl } from "@/lib/bookingTracking";
 import { Layout } from "@/components/layout/Layout";
 import { SEO } from "@/components/SEO";
 import { Button } from "@/components/ui/button";
@@ -257,14 +258,10 @@ const TicketsTraining = () => {
                   <div className="flex items-center justify-between mb-6">
                     <span className="font-display text-2xl text-primary">{bundle.price}</span>
                   </div>
-                  <Button
-                    variant="hero"
-                    className="w-full"
-                    onClick={() => {
-                      window.open(bundle.bookingUrl, "_blank");
-                    }}
-                  >
-                    Book Now <ArrowRight className="w-4 h-4 ml-2" />
+                  <Button asChild variant="hero" className="w-full">
+                    <a href={decorateBookingUrl(bundle.bookingUrl)} target="_blank" rel="noopener">
+                      Book Now <ArrowRight className="w-4 h-4 ml-2" />
+                    </a>
                   </Button>
                 </div>
               </div>

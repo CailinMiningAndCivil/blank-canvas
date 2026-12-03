@@ -1,11 +1,12 @@
 import { useEffect } from "react";
+import { navigateToBooking } from "@/lib/bookingTracking";
 
 const REDIRECT_URL = "https://live.cailintraining.com.au/thankyougeneral";
 
 const RtoDataSuccess = () => {
   useEffect(() => {
     const timer = setTimeout(() => {
-      window.location.href = REDIRECT_URL;
+      navigateToBooking(REDIRECT_URL);
     }, 1000);
     return () => clearTimeout(timer);
   }, []);

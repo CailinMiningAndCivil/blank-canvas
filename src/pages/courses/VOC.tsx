@@ -1,3 +1,4 @@
+import { decorateBookingUrl } from "@/lib/bookingTracking";
 import { Layout } from "@/components/layout/Layout";
 import { SEO } from "@/components/SEO";
 import { Button } from "@/components/ui/button";
@@ -248,8 +249,8 @@ const VOC = () => {
                     <Clock className="w-3 h-3" />
                     <span className="text-xs">~30 mins</span>
                   </div>
-                  <Button variant="hero" size="sm" className="w-full" onClick={() => window.open(machine.bookingUrl, '_blank')}>
-                    Book VOC
+                  <Button asChild variant="hero" size="sm" className="w-full">
+                    <a href={decorateBookingUrl(machine.bookingUrl)} target="_blank" rel="noopener">Book VOC</a>
                   </Button>
                 </div>
               </div>

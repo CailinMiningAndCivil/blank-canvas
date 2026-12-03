@@ -1,3 +1,4 @@
+import { navigateToBooking } from "@/lib/bookingTracking";
 import { useState } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { SEO } from "@/components/SEO";
@@ -88,7 +89,7 @@ const ReturningStudent = () => {
       if (matched && data.hasPromoTag) {
         setRedirecting(true);
         // Open in new tab per project rule for external links
-        window.open(FREE_RETURN_REDIRECT_URL, "_blank", "noopener,noreferrer");
+        navigateToBooking(FREE_RETURN_REDIRECT_URL, true);
         return;
       }
 
