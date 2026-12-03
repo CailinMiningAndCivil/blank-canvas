@@ -9,7 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { toast } from "sonner";
+import { toast } from "@/features/rto/browserToast";
 import cailinLogo from "@/assets/cailin-logo.svg";
 import { actionState, categories, createDemoData, csvCell, reportingMilestones, safePortalUrl, type ActionItem, type DashboardData, type FeedbackItem } from "@/features/rto/dashboardModel";
 import "@/features/rto/dashboard.css";

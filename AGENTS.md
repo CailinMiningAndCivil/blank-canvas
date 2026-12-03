@@ -4,3 +4,4 @@
 
 ## Standalone RTO workspace
 - Keep `/rto-dashboard` outside website navigation, sitemap and prerendering, with scoped theme tokens and validated browser-local sample records; it is a direct-link prototype, not a private operational system or email integration.
+- Load dashboard Sonner notifications only on browser notification calls; its module-level CSS injection is incompatible with the minimal prerender document shim.
