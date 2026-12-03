@@ -97,7 +97,7 @@ export function complianceEvents(month: Date): ComplianceEvent[] {
     detail: "Monthly compliance check. Scheduled on the first day of each month; review and record any follow-up actions in the improvement register.",
   }));
   if (index === 0) events.push({ id: `avetmiss-${year}`, title: "AVETMISS / VETtrak window opens", date: date(1), kind: "Window", detail: "Annual January submission window opening. Confirm the exact opening and closing dates with NCVER before submitting." });
-  if (index === 2) events.push({ id: `ceo-${year}`, title: "CEO Declaration — March", date: date(1), kind: "Window", detail: "March deadline reminder. The exact submission day is awaiting confirmation; 1 March is a month marker, not the submission deadline." });
+  if (index === 2) events.push({ id: `ceo-${year}`, title: "CEO Declaration — March", date: date(1), kind: "Window", detail: "CEO Declaration submission is due during March. 1 March is a month reminder, not a confirmed submission deadline." });
   if (index === 5) events.push({ id: `quality-${year}`, title: "Quality Indicator / Student Feedback report due", date: date(30), kind: "Deadline", detail: "Annual submission deadline: 30 June. Complete the Quality Indicator / Student Feedback report and retain submission evidence." });
   return events;
 }
