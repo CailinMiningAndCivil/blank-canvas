@@ -28,6 +28,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           content?: string | null
@@ -66,6 +67,7 @@ export type Database = {
           phone: string | null
           read: boolean
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -97,6 +99,7 @@ export type Database = {
           phone: string
           qualified: boolean
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -140,6 +143,7 @@ export type Database = {
           source: string | null
           under_100kg: boolean | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -203,6 +207,7 @@ export type Database = {
           trainer_signature_path: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           competency?: string | null
           created_at?: string
@@ -271,6 +276,7 @@ export type Database = {
           notes: string | null
           phone: string
         }
+        ComputedFields: never
         Insert: {
           acknowledged?: boolean
           created_at?: string
@@ -302,6 +308,7 @@ export type Database = {
           matched: boolean
           selected_machine: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -320,6 +327,37 @@ export type Database = {
         }
         Relationships: []
       }
+      rto_reminder_deliveries: {
+        Row: {
+          attempts: number
+          claimed_at: string
+          event_id: string
+          http_status: number | null
+          payload: NonNullable<Json>
+          sent_at: string | null
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          attempts?: number
+          claimed_at?: string
+          event_id: string
+          http_status?: number | null
+          payload: NonNullable<Json>
+          sent_at?: string | null
+          status?: string
+        }
+        Update: {
+          attempts?: number
+          claimed_at?: string
+          event_id?: string
+          http_status?: number | null
+          payload?: NonNullable<Json>
+          sent_at?: string | null
+          status?: string
+        }
+        Relationships: []
+      }
       signature_extraction_errors: {
         Row: {
           contact_id: string
@@ -329,6 +367,7 @@ export type Database = {
           id: string
           name: string | null
         }
+        ComputedFields: never
         Insert: {
           contact_id: string
           created_at?: string
@@ -355,6 +394,7 @@ export type Database = {
           id: string
           student_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error: string
@@ -390,6 +430,7 @@ export type Database = {
           phone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -421,6 +462,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           access_code_hash?: string | null
           active?: boolean

@@ -1,5 +1,6 @@
 # RTO dashboard reminders
-- [x] Add recurring regulatory calendar dates and monthly review entries (monthly checks on the first).
-- [ ] Activate scheduled email reminders — waiting for sender-domain setup; recipient niamh@cailintraining.com.au, dated-deadline reminders 30/7/1 days before, CEO Declaration month-only March.
-- [x] Verify calendar entries and recurring-date tests.
-- [ ] Verify automated email delivery — blocked until sender-domain setup and scheduled sending are implemented.
+- [x] Add and verify recurring regulatory calendar dates and monthly reviews.
+- [x] Connect dedicated secure GHL webhook; test payload accepted (200), repeated test skipped.
+- [x] Activate daily 9am Perth deadline checks with service-only delivery records and bounded retries.
+- [x] Verify authenticated callback, public-access rejection, calendar status and 17 tests.
+- [ ] Confirm internal notification reaches Niamh — GHL workflow mapping/publication and delivery confirmation are outside this dashboard; map message and notification_email, deduplicate event_id.
