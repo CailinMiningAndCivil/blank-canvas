@@ -15,6 +15,7 @@ import { actionState, categories, createDemoData, csvCell, mergeResources, repor
 import "@/features/rto/dashboard.css";
 
 const storageKey = "cailin-rto-dashboard-demo-v1";
+const themeStorageKey = "cailin-rto-dashboard-theme";
 const storedSchema = z.object({
   actions: z.array(z.object({ id: z.string(), title: z.string(), category: z.enum(categories), due: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(v => !Number.isNaN(new Date(`${v}T00:00:00`).getTime())), owner: z.string(), status: z.enum(["Open", "In progress", "Completed"]), notes: z.string(), emailReminder: z.boolean() })),
   feedback: z.array(z.object({ id: z.string(), received: z.string(), student: z.string(), checked: z.boolean(), action: z.string(), actionId: z.string().nullable() })),
@@ -39,7 +40,7 @@ export default function RtoDashboard() {
   const [today] = useState(() => new Date());
   const [data, setData] = useState<DashboardData>(() => createDemoData(today));
   const [ready, setReady] = useState(false);
-  const [dark, setDark] = useState(false);
+  const [dark, setDark] = useState(true);
   const [view, setView] = useState("overview");
   const [mobileNav, setMobileNav] = useState(false);
   const [search, setSearch] = useState("");
@@ -54,6 +55,7 @@ export default function RtoDashboard() {
   const [reminderPreview, setReminderPreview] = useState(false);
 
   useEffect(() => {
+    try { setDark(localStorage.getItem(themeStorageKey) !== "light"); } catch { /* Keep dark mode when storage is unavailable. */ }
     try {
       const saved = localStorage.getItem(storageKey);
       if (saved) { const parsed = storedSchema.safeParse(JSON.parse(saved)); if (parsed.success) { const restored = parsed.data as DashboardData; setData({ ...restored, resources: mergeResources(createDemoData(today).resources, restored.resources) }); } }
@@ -68,6 +70,10 @@ export default function RtoDashboard() {
     if (!ready) return;
     try { localStorage.setItem(storageKey, JSON.stringify(data)); } catch { toast.error("Browser storage is unavailable. Changes will not survive a reload."); }
   }, [data, ready]);
+  useEffect(() => {
+    if (!ready) return;
+    try { localStorage.setItem(themeStorageKey, dark ? "dark" : "light"); } catch { /* Theme switching remains available without storage. */ }
+  }, [dark, ready]);
 
   const theme = `rto-workspace ${dark ? "rto-dark" : ""}`;
   const milestones = reportingMilestones(today);
