@@ -79,6 +79,29 @@ export function reportingMilestones(now: Date) {
   ];
 }
 
+export interface ComplianceEvent {
+  id: string;
+  title: string;
+  date: string;
+  detail: string;
+  kind: "Deadline" | "Window" | "Monthly review";
+}
+// Derived per displayed month, never saved as duplicate sample actions.
+export function complianceEvents(month: Date): ComplianceEvent[] {
+  const year = month.getFullYear();
+  const index = month.getMonth();
+  const date = (day: number) => format(new Date(year, index, day), "yyyy-MM-dd");
+  const reviews = ["Review student feedback forms", "Review validation schedules", "Update trainer currency / matrix"];
+  const events: ComplianceEvent[] = reviews.map((title, i) => ({
+    id: `monthly-${date(1)}-${i}`, title, date: date(1), kind: "Monthly review",
+    detail: "Monthly compliance check. Scheduled on the first day of each month; review and record any follow-up actions in the improvement register.",
+  }));
+  if (index === 0) events.push({ id: `avetmiss-${year}`, title: "AVETMISS / VETtrak window opens", date: date(1), kind: "Window", detail: "Annual January submission window opening. Confirm the exact opening and closing dates with NCVER before submitting." });
+  if (index === 2) events.push({ id: `ceo-${year}`, title: "CEO Declaration — March", date: date(1), kind: "Window", detail: "March deadline reminder. The exact submission day is awaiting confirmation; 1 March is a month marker, not the submission deadline." });
+  if (index === 5) events.push({ id: `quality-${year}`, title: "Quality Indicator / Student Feedback report due", date: date(30), kind: "Deadline", detail: "Annual submission deadline: 30 June. Complete the Quality Indicator / Student Feedback report and retain submission evidence." });
+  return events;
+}
+
 export function safePortalUrl(value: string) {
   try { const url = new URL(value); return url.protocol === "https:" && !url.username && !url.password; } catch { return false; }
 }

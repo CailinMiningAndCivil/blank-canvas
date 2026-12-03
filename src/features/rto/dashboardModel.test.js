@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { actionState, createDemoData, csvCell, mergeResources, reportingMilestones, safePortalUrl } from "./dashboardModel";
+import { actionState, complianceEvents, createDemoData, csvCell, mergeResources, reportingMilestones, safePortalUrl } from "./dashboardModel";
 
 describe("RTO dashboard", () => {
   const now = new Date(2026, 11, 3);
@@ -18,6 +18,32 @@ describe("RTO dashboard", () => {
     expect(milestones[1].date.getDate()).toBe(30);
     expect(milestones[2].date.getMonth()).toBe(0);
     expect(milestones[2].date.getFullYear()).toBe(2027);
+  });
+  test("CEO declaration has a March month marker, not an invented deadline", () => {
+    const event = complianceEvents(new Date(2027, 2, 15)).find(e => e.id === "ceo-2027");
+    expect(event?.date).toBe("2027-03-01");
+    expect(event?.kind).toBe("Window");
+    expect(complianceEvents(new Date(2027, 1, 1)).some(e => e.id === "ceo-2027")).toBe(false);
+  });
+  test("quality indicator and student feedback deadline recurs on June 30", () => {
+    for (const year of [2027, 2028]) {
+      const event = complianceEvents(new Date(year, 5, 1)).find(e => e.id === `quality-${year}`);
+      expect(event?.date).toBe(`${year}-06-30`);
+      expect(event?.kind).toBe("Deadline");
+    }
+  });
+  test("AVETMISS window recurs each January", () => {
+    for (const year of [2027, 2028]) {
+      expect(complianceEvents(new Date(year, 0, 1)).find(e => e.id === `avetmiss-${year}`)?.date).toBe(`${year}-01-01`);
+    }
+  });
+  test("all three required compliance checks recur in every month", () => {
+    for (let month = 0; month < 12; month++) {
+      const reviews = complianceEvents(new Date(2027, month, 10)).filter(e => e.kind === "Monthly review");
+      expect(reviews.map(e => e.title)).toEqual(["Review student feedback forms", "Review validation schedules", "Update trainer currency / matrix"]);
+      expect(new Set(reviews.map(e => e.id)).size).toBe(3);
+      expect(reviews.every(e => e.date === `2027-${String(month + 1).padStart(2, "0")}-01`)).toBe(true);
+    }
   });
   test("resource links reject unsafe schemes and credentials", () => {
     expect(safePortalUrl("https://example.org/team")).toBe(true);
