@@ -11,7 +11,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { toast } from "@/features/rto/browserToast";
 import cailinLogo from "@/assets/cailin-logo.svg";
-import { actionState, categories, createDemoData, csvCell, reportingMilestones, safePortalUrl, type ActionItem, type DashboardData, type FeedbackItem } from "@/features/rto/dashboardModel";
+import { actionState, categories, createDemoData, csvCell, mergeResources, reportingMilestones, safePortalUrl, type ActionItem, type DashboardData, type FeedbackItem } from "@/features/rto/dashboardModel";
 import "@/features/rto/dashboard.css";
 
 const storageKey = "cailin-rto-dashboard-demo-v1";
@@ -56,7 +56,7 @@ export default function RtoDashboard() {
   useEffect(() => {
     try {
       const saved = localStorage.getItem(storageKey);
-      if (saved) { const parsed = storedSchema.safeParse(JSON.parse(saved)); if (parsed.success) setData(parsed.data as DashboardData); }
+      if (saved) { const parsed = storedSchema.safeParse(JSON.parse(saved)); if (parsed.success) { const restored = parsed.data as DashboardData; setData({ ...restored, resources: mergeResources(createDemoData(today).resources, restored.resources) }); } }
     } catch { toast.error("Saved sample records could not be loaded."); }
     setReady(true);
     const style = document.createElement("style");

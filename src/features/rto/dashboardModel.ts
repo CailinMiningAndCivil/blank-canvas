@@ -57,8 +57,7 @@ export function createDemoData(now: Date): DashboardData {
       { id: "feedback-4", received: date(-6), student: "DEMO-004", checked: true, action: "Improve student induction checklist", actionId: "demo-7" },
     ],
     resources: [
-      { name: "VETtrak", detail: "Student management & reporting", url: "" },
-      { name: "NCVER", detail: "AVETMISS validation portal", url: "https://avs.ncver.edu.au/" },
+      { name: "VETtrak", detail: "Student management & AVETMISS reporting (NCVER AVS)", url: "https://avs.ncver.edu.au/" },
       { name: "RTO Data Cloud", detail: "Training records & compliance", url: "https://cailin.rtodata.com.au/" },
       { name: "Team SharePoint", detail: "Policies, evidence & team folders", url: "https://netorgft9995933.sharepoint.com/:f:/s/CailinManagementSystem/IgChKSlY3upeQJTXJHavgIhKAZsn1g_o3K3hRRWm7tA6Nhc?e=SLR6oR" },
     ],
@@ -82,6 +81,15 @@ export function reportingMilestones(now: Date) {
 
 export function safePortalUrl(value: string) {
   try { const url = new URL(value); return url.protocol === "https:" && !url.username && !url.password; } catch { return false; }
+}
+// Browser-saved links win, but a link the workspace left empty picks up the shipped default.
+export function mergeResources(defaults: Resource[], saved: Resource[]): Resource[] {
+  const byName = new Map(saved.map(r => [r.name, r]));
+  return defaults.map(d => {
+    const s = byName.get(d.name);
+    if (!s) return { ...d };
+    return { ...s, detail: s.detail || d.detail, url: s.url.trim() ? s.url : d.url };
+  });
 }
 export function csvCell(value: string) {
   const safe = /^[=+@\-\t\r]/.test(value) ? `'${value}` : value;

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { actionState, createDemoData, csvCell, reportingMilestones, safePortalUrl } from "./dashboardModel";
+import { actionState, createDemoData, csvCell, mergeResources, reportingMilestones, safePortalUrl } from "./dashboardModel";
 
 describe("RTO dashboard", () => {
   const now = new Date(2026, 11, 3);
@@ -24,10 +24,19 @@ describe("RTO dashboard", () => {
     expect(safePortalUrl("javascript:alert(1)")).toBe(false);
     expect(safePortalUrl("https://user:password@example.org")).toBe(false);
   });
-  test("RTO Data Cloud uses the supplied company portal", () => {
+  test("company portals use the supplied links", () => {
     const data = createDemoData(now);
     expect(data.resources.find(r => r.name === "RTO Data Cloud").url).toBe("https://cailin.rtodata.com.au/");
-    expect(data.resources.find(r => r.name === "VETtrak").url).toBe("");
+    expect(data.resources.find(r => r.name === "VETtrak").url).toBe("https://avs.ncver.edu.au/");
+    expect(data.resources.find(r => r.name === "NCVER")).toBeUndefined();
+    expect(data.resources.filter(r => r.url === "https://avs.ncver.edu.au/")).toHaveLength(1);
+  });
+  test("an empty saved link picks up the shipped default, a saved one is kept", () => {
+    const defaults = createDemoData(now).resources;
+    const saved = defaults.map(r => ({ ...r, url: r.name === "VETtrak" ? "" : r.url === "https://cailin.rtodata.com.au/" ? "https://example.org/own" : r.url }));
+    const merged = mergeResources(defaults, saved);
+    expect(merged.find(r => r.name === "VETtrak").url).toBe("https://avs.ncver.edu.au/");
+    expect(merged.find(r => r.name === "RTO Data Cloud").url).toBe("https://example.org/own");
   });
   test("spreadsheet exports escape quotes and formulas", () => {
     expect(csvCell('Review "tools"')).toBe('"Review ""tools"""');
