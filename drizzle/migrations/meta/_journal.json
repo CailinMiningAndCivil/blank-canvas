@@ -22,6 +22,13 @@
       "when": 1796327149298,
       "tag": "0002_rto_reminder_delivery_log",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796328881691,
+      "tag": "0003_rto_shared_register",
+      "breakpoints": true
     }
   ]
 }
