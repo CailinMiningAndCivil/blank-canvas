@@ -8,7 +8,7 @@ import { ContactLauncher } from "./components/ContactLauncher";
 
 const queryClient = new QueryClient();
 
-const CHROMELESS_ROUTES = ["/competition"];
+const CHROMELESS_ROUTES = ["/competition", "/rto-dashboard"];
 
 const ContactLauncherUnlessChromeless = () => {
   const { pathname } = useLocation();

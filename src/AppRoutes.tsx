@@ -45,6 +45,7 @@ import TrainerLogbook from "./pages/TrainerLogbook";
 import MyLogbook from "./pages/MyLogbook";
 import Competition from "./pages/Competition";
 import Migration from "./pages/Migration";
+import RtoDashboard from "./pages/RtoDashboard";
 
 const CareersRedirect = () => {
   if (typeof window !== "undefined") {
@@ -107,6 +108,7 @@ export const AppRoutes = () => (
       <Route path="/groups" element={<Navigate to="/" replace />} />
       <Route path="/competition" element={<Competition />} />
       <Route path="/migration" element={<Migration />} />
+      <Route path="/rto-dashboard" element={<RtoDashboard />} />
       <Route path="/careers" element={<CareersRedirect />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
