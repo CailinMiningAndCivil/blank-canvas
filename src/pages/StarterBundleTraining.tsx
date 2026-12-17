@@ -9,6 +9,7 @@ import { markLandingVisit, trackBookingClick } from "@/lib/landingTracking";
 import cailinLogo from "@/assets/cailin-logo.svg";
 import heroFleet from "@/assets/photos/fleet-lineup-wide.jpg";
 import heroMedia from "@/assets/photos/training-1on1-dumptruck.jpg";
+import niamhVideo from "@/assets/niamh-starter-bundle.mp4.asset.json";
 import whyImg from "@/assets/photos/workers-site-office.jpg";
 import moxyImg from "@/assets/photos/articulated-dumptruck.jpg";
 import rollerImg from "@/assets/photos/roller-new.jpg";
@@ -169,12 +170,20 @@ const StarterBundleTraining = () => {
               </div>
             </div>
             <figure className="overflow-hidden rounded-2xl border-2 border-foreground/80 shadow-2xl">
-              <div className="relative">
-                <img src={heroMedia} alt="Cailin trainer and student at the dump truck and watercart on the training site" className="aspect-video w-full object-cover" loading="eager" />
-                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-background/95 to-transparent px-5 pb-4 pt-12">
+              <div>
+                <video
+                  src={niamhVideo.url}
+                  poster={heroMedia}
+                  controls
+                  playsInline
+                  preload="none"
+                  aria-label="Niamh introduces the Starter Bundle"
+                  className="aspect-video w-full bg-black object-contain"
+                />
+                <figcaption className="bg-background px-5 py-4">
                   <span className="block border-l-4 border-primary pl-3">
-                    <span className="block font-display text-lg font-semibold">One-on-one with your trainer</span>
-                    <span className="block text-sm">On our live training site north of Perth</span>
+                    <span className="block font-display text-lg font-semibold">Hear from Niamh</span>
+                    <span className="block text-sm">Watch our Starter Bundle introduction</span>
                   </span>
                 </figcaption>
               </div>
