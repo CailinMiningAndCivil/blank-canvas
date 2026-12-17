@@ -48,6 +48,8 @@ import Migration from "./pages/Migration";
 import RtoDashboard from "./pages/RtoDashboard";
 import StarterBundleLanding from "./pages/StarterBundleLanding";
 import StarterBundleThankYou from "./pages/StarterBundleThankYou";
+import StarterBundleTraining from "./pages/StarterBundleTraining";
+import StarterBundleTrainingThankYou from "./pages/StarterBundleTrainingThankYou";
 
 const CareersRedirect = () => {
   if (typeof window !== "undefined") {
@@ -113,6 +115,8 @@ export const AppRoutes = () => (
       <Route path="/rto-dashboard" element={<RtoDashboard />} />
       <Route path="/starter-bundle-booking" element={<StarterBundleLanding />} />
       <Route path="/starter-bundle-booking/thank-you" element={<StarterBundleThankYou />} />
+      <Route path="/starter-bundle-training" element={<StarterBundleTraining />} />
+      <Route path="/starter-bundle-training/thank-you" element={<StarterBundleTrainingThankYou />} />
       <Route path="/careers" element={<CareersRedirect />} />
       <Route path="*" element={<NotFound />} />
     </Routes>

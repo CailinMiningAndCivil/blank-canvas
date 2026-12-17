@@ -1,0 +1,13 @@
+/* Landing Page 2 (/starter-bundle-training) only. */
+.sbt-slant {
+  clip-path: polygon(0 0, 100% 0, 86% 100%, 0 100%);
+}
+.sbt-slant-img {
+  clip-path: polygon(0 0, 96% 0, 82% 100%, 0 100%);
+}
+@media (max-width: 767px) {
+  .sbt-slant,
+  .sbt-slant-img {
+    clip-path: none;
+  }
+}

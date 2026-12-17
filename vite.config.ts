@@ -45,6 +45,8 @@ const PRERENDER_ROUTES = [
   "/competition",
   "/starter-bundle-booking",
   "/starter-bundle-booking/thank-you",
+  "/starter-bundle-training",
+  "/starter-bundle-training/thank-you",
   "/faq",
   "/migration",
 ];
