@@ -9,3 +9,6 @@
 - Default the RTO workspace to its scoped dark theme and persist theme choices separately from sample records, so switching themes cannot affect website styling or dashboard data.
 - Derive recurring compliance calendar events for each displayed month separately from sample actions; recurrence must not create duplicate stored records or imply that browser-local reminders send emails.
 - Run regulatory GHL reminders through the cron-authenticated server function using a dedicated secret, Perth dates and service-only delivery leases; never let public dashboard edits or buttons trigger notifications. GHL must deduplicate event_id on ambiguous delivery retries.
+
+## Ad landing pages
+- Standalone landing pages (e.g. `/starter-bundle-booking`) render without `Layout`, stay out of navigation and the sitemap, and report events through `src/lib/landingTracking.ts`; an enquiry is recorded only on the thank-you page the GHL form redirects to, never on a submit click, so conversions reflect confirmed submissions.

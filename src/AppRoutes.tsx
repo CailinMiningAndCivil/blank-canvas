@@ -46,6 +46,8 @@ import MyLogbook from "./pages/MyLogbook";
 import Competition from "./pages/Competition";
 import Migration from "./pages/Migration";
 import RtoDashboard from "./pages/RtoDashboard";
+import StarterBundleLanding from "./pages/StarterBundleLanding";
+import StarterBundleThankYou from "./pages/StarterBundleThankYou";
 
 const CareersRedirect = () => {
   if (typeof window !== "undefined") {
@@ -109,6 +111,8 @@ export const AppRoutes = () => (
       <Route path="/competition" element={<Competition />} />
       <Route path="/migration" element={<Migration />} />
       <Route path="/rto-dashboard" element={<RtoDashboard />} />
+      <Route path="/starter-bundle-booking" element={<StarterBundleLanding />} />
+      <Route path="/starter-bundle-booking/thank-you" element={<StarterBundleThankYou />} />
       <Route path="/careers" element={<CareersRedirect />} />
       <Route path="*" element={<NotFound />} />
     </Routes>

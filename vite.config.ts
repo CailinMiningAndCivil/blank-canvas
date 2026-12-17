@@ -43,6 +43,8 @@ const PRERENDER_ROUTES = [
   "/rigid-haul-truck-booking",
   "/rigid-haul-truck-schedule",
   "/competition",
+  "/starter-bundle-booking",
+  "/starter-bundle-booking/thank-you",
   "/faq",
   "/migration",
 ];
