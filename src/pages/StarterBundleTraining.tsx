@@ -9,7 +9,7 @@ import { markLandingVisit, trackBookingClick } from "@/lib/landingTracking";
 import cailinLogo from "@/assets/cailin-logo.svg";
 import heroFleet from "@/assets/photos/fleet-lineup-wide.jpg";
 import heroMedia from "@/assets/photos/training-1on1-dumptruck.jpg";
-import niamhVideo from "@/assets/niamh-starter-bundle.mp4.asset.json";
+import niamhVideo from "@/assets/niamh-starter-bundle-updated.mp4.asset.json";
 import whyImg from "@/assets/photos/workers-site-office.jpg";
 import moxyImg from "@/assets/photos/articulated-dumptruck.jpg";
 import rollerImg from "@/assets/photos/roller-new.jpg";
