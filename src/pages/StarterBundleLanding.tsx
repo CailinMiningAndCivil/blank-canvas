@@ -1,8 +1,9 @@
 import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { ArrowRight, Award, CalendarDays, Check, Contact, CreditCard, Layers, MapPin } from "lucide-react";
+import { ArrowRight, Award, CalendarDays, Check, Contact, Layers, MapPin, Users } from "lucide-react";
 import { SEO } from "@/components/SEO";
+import { StarterBundlePricing } from "@/components/landing/StarterBundlePricing";
 import { decorateBookingUrl } from "@/lib/bookingTracking";
 import { markLandingVisit, trackBookingClick } from "@/lib/landingTracking";
 import cailinLogo from "@/assets/cailin-logo.svg";
@@ -42,12 +43,7 @@ const details = [
   {
     icon: Layers,
     label: "Inclusions",
-    text: "Practical training, online theory, ongoing support, resume discount and Free Returns (limited time offer).",
-  },
-  {
-    icon: CreditCard,
-    label: "Payment",
-    text: "$1,500 to secure your place, balance on training day, $50 fuel surcharge.",
+    text: "One-to-one practical training with your own trainer, online theory, ongoing support, resume discount and Free Returns (limited time offer).",
   },
   {
     icon: Award,
@@ -111,13 +107,16 @@ const StarterBundleLanding = () => {
           </div>
           <div className="container relative mx-auto grid gap-8 px-4 py-10 md:grid-cols-2 md:py-14 lg:grid-cols-[1.1fr_0.9fr_1fr] lg:gap-6">
             <div className="self-center">
+              <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary bg-primary/15 px-4 py-1.5 font-display text-sm font-semibold sm:text-base">
+                <Users className="h-4 w-4 text-primary" aria-hidden="true" /> One-to-one practical training
+              </p>
               <h1 className="font-display font-bold leading-none">
                 <span className="block text-2xl sm:text-3xl">Heavy Machinery</span>
                 <span className="mt-1 block text-6xl sm:text-7xl">Starter</span>
                 <span className="block text-6xl text-primary sm:text-7xl">Bundle</span>
               </h1>
               <p className="mt-5 max-w-sm text-lg font-medium">
-                Get three in-demand machine tickets in one practical package.
+                One-to-one practical training on real machines, with three in-demand machine tickets in one package.
               </p>
               <ul className="mt-5 space-y-3">
                 {tickets.map((t) => (
@@ -129,6 +128,10 @@ const StarterBundleLanding = () => {
                   </li>
                 ))}
               </ul>
+              <div className="mt-7">
+                <BookButton placement="hero" className="w-full px-7 py-4 text-lg sm:w-auto" />
+                <p className="mt-2 text-sm">Ready to go? Pick your date and book online.</p>
+              </div>
             </div>
 
             <div className="relative hidden lg:block">
@@ -167,6 +170,10 @@ const StarterBundleLanding = () => {
                   sandbox="allow-top-navigation allow-top-navigation-by-user-activation allow-scripts allow-same-origin allow-forms allow-popups"
                 />
               </div>
+              <div className="mt-3 border-t border-border pt-4 text-center">
+                <p className="text-sm">Prefer to book straight away?</p>
+                <BookButton placement="enquiry_card" className="mt-2 w-full" />
+              </div>
             </div>
           </div>
         </section>
@@ -195,7 +202,8 @@ const StarterBundleLanding = () => {
         <section id="details" className="sb-light scroll-mt-20 py-8 md:py-10">
           <div className="container mx-auto px-4">
             <h2 className="font-display text-3xl font-bold md:text-4xl">Course details</h2>
-            <dl className="mt-4 border-t border-border">
+            <StarterBundlePricing className="mt-5" />
+            <dl className="mt-8 border-t border-border">
               {details.map(({ icon: Icon, label, text }) => (
                 <div key={label} className="grid grid-cols-[2.5rem_1fr] items-center gap-x-4 gap-y-1 border-b border-border py-3 md:grid-cols-[2.5rem_11rem_1fr]">
                   <Icon className="h-8 w-8 text-primary" strokeWidth={1.75} aria-hidden="true" />

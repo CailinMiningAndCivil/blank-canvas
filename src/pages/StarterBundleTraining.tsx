@@ -1,8 +1,9 @@
 import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { ArrowRight, Award, CalendarDays, Check, Contact, CreditCard, HardHat, MapPin, Users } from "lucide-react";
+import { ArrowRight, Award, CalendarDays, Check, Contact, HardHat, Layers, MapPin, Users } from "lucide-react";
 import { SEO } from "@/components/SEO";
+import { StarterBundlePricing } from "@/components/landing/StarterBundlePricing";
 import { GoogleReviews } from "@/components/GoogleReviews";
 import { decorateBookingUrl } from "@/lib/bookingTracking";
 import { markLandingVisit, trackBookingClick } from "@/lib/landingTracking";
@@ -24,13 +25,14 @@ const FORM_ID = "GRSUYRxGAWHWI04ZUTMd";
 const FORM_SCRIPT = "https://link.cailinminingcivil.com/js/form_embed.js";
 
 const benefits = [
-  { icon: HardHat, text: ["Three machines", "in one bundle"] },
-  { icon: CalendarDays, text: ["Practical,", "hands-on training"] },
-  { icon: Users, text: ["Industry-focused", "skills"] },
+  { icon: Users, text: ["One-to-one", "practical training"] },
+  { icon: Layers, text: ["Three machines", "in one bundle"] },
+  { icon: HardHat, text: ["Industry-focused", "skills"] },
   { icon: Award, text: ["Nationally", "recognised"] },
 ];
 
 const reasons = [
+  "One-to-one practical training: your trainer works with you on every machine",
   "Fast-track your training with three machine tickets",
   "Build real, job-ready skills with industry-experienced trainers",
   "Gain the confidence to work on civil and mining sites",
@@ -44,7 +46,7 @@ const units = [
 ];
 
 const included = [
-  "Practical, hands-on training",
+  "One-to-one practical training",
   "Online theory",
   "Ongoing support",
   "Resume discount",
@@ -53,11 +55,6 @@ const included = [
 
 const details = [
   { icon: MapPin, label: "Location", text: "411–423 Caraban Road, Caraban WA 6041" },
-  {
-    icon: CreditCard,
-    label: "Payment",
-    text: "$1,500 to secure your place, balance on training day, $50 fuel surcharge.",
-  },
   {
     icon: CalendarDays,
     label: "Duration",
@@ -155,14 +152,17 @@ const StarterBundleTraining = () => {
           </div>
           <div className="container relative mx-auto grid items-center gap-8 px-4 py-10 md:py-14 lg:grid-cols-2">
             <div>
+              <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary bg-primary/15 px-4 py-1.5 font-display text-sm font-semibold sm:text-base">
+                <Users className="h-4 w-4 text-primary" aria-hidden="true" /> One-to-one practical training
+              </p>
               <h1 className="font-display font-bold leading-tight">
                 <span className="block text-3xl sm:text-4xl">Change your career.</span>
                 <span className="block text-3xl sm:text-4xl">Get job-ready with the</span>
                 <span className="block text-5xl text-primary sm:text-6xl">Starter Bundle.</span>
               </h1>
               <p className="mt-5 max-w-md text-lg">
-                Build practical skills, gain three machine tickets and take the next step into the civil construction
-                and mining industry.
+                Train one-to-one with an experienced trainer on real machines, build your confidence and gain three
+                machine tickets for the civil construction and mining industry.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <EnquireButton />
@@ -262,6 +262,8 @@ const StarterBundleTraining = () => {
                 </ul>
               </div>
             </div>
+
+            <StarterBundlePricing className="mt-8" />
 
             <dl className="mt-8 grid gap-x-10 border-t border-border md:grid-cols-2">
               {details.map(({ icon: Icon, label, text }) => (
