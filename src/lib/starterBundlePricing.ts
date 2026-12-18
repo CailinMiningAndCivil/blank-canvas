@@ -6,6 +6,6 @@ export const STARTER_BUNDLE_PRICING = {
   fuelSurcharge: 50,
 } as const;
 
-export const starterBundleBalance = () => STARTER_BUNDLE_PRICING.total - STARTER_BUNDLE_PRICING.deposit;
+export const starterBundleBalance = () => STARTER_BUNDLE_PRICING.total + STARTER_BUNDLE_PRICING.fuelSurcharge - STARTER_BUNDLE_PRICING.deposit;
 
 export const formatAud = (amount: number) => `$${amount.toLocaleString("en-AU")}`;

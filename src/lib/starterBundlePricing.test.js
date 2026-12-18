@@ -9,7 +9,10 @@ describe("Starter Bundle pricing", () => {
     expect(formatAud(STARTER_BUNDLE_PRICING.deposit)).toBe("$1,500");
     expect(formatAud(STARTER_BUNDLE_PRICING.fuelSurcharge)).toBe("$50");
   });
-  it("leaves a $1,000 balance after the deposit", () => {
-    expect(formatAud(starterBundleBalance())).toBe("$1,000");
+  it("leaves a $1,050 balance including fuel surcharge after the deposit", () => {
+    expect(formatAud(starterBundleBalance())).toBe("$1,050");
+  });
+  it("charges $2,550 in total including fuel surcharge", () => {
+    expect(formatAud(STARTER_BUNDLE_PRICING.total + STARTER_BUNDLE_PRICING.fuelSurcharge)).toBe("$2,550");
   });
 });

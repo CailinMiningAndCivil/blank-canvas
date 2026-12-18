@@ -2,8 +2,8 @@ import { STARTER_BUNDLE_PRICING, formatAud, starterBundleBalance } from "@/lib/s
 
 const rows = [
   { label: "Course fee", amount: formatAud(STARTER_BUNDLE_PRICING.total), note: "All three machine tickets" },
-  { label: "Deposit", amount: formatAud(STARTER_BUNDLE_PRICING.deposit), note: "Paid when you book, to secure your place" },
-  { label: "Remaining balance", amount: formatAud(starterBundleBalance()), note: "Due on your training day" },
+  { label: "Deposit", amount: formatAud(STARTER_BUNDLE_PRICING.deposit), note: "Payable upon booking" },
+  { label: "Remaining balance", amount: formatAud(starterBundleBalance()), note: "Payable on the training day, including the $50 fuel surcharge" },
   { label: "Fuel surcharge", amount: formatAud(STARTER_BUNDLE_PRICING.fuelSurcharge), note: "Additional fee on top of the course cost" },
 ];
 
