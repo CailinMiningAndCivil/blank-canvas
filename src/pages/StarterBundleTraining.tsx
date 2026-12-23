@@ -48,8 +48,8 @@ const units = [
 const included = [
   "One-to-one practical training",
   "Online theory",
-  "Ongoing support",
-  "Resume discount",
+  "1:1 coaching calls with Niamh",
+  "Free resume",
   "Free Returns (limited time offer)",
 ];
 

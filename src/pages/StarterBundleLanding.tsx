@@ -43,7 +43,7 @@ const details = [
   {
     icon: Layers,
     label: "Inclusions",
-    text: "One-to-one practical training with your own trainer, online theory, ongoing support, resume discount and Free Returns (limited time offer).",
+    text: "One-to-one practical training with your own trainer, online theory, 1:1 coaching calls with Niamh, free resume and Free Returns (limited time offer).",
   },
   {
     icon: Award,
