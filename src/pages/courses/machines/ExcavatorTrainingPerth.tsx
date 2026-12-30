@@ -1,10 +1,9 @@
 import { decorateBookingUrl } from "@/lib/bookingTracking";
-import { useEffect } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { SEO } from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { HeroImage } from "@/components/ui/hero-image";
-import { CheckCircle, Clock, Award, Users, Banknote, HelpCircle, Phone, MapPin, Star, Briefcase, AlertCircle } from "lucide-react";
+import { CheckCircle, Clock, Award, Users, Banknote, HelpCircle, Phone, MapPin, Briefcase, AlertCircle } from "lucide-react";
 import { Link } from "react-router-dom";
 import { BookLink } from "@/components/BookLink";
 import {
@@ -19,6 +18,8 @@ import trainerExcavatorDistance from "@/assets/photos/trainer-excavator-distance
 import excavatorTraining1on1 from "@/assets/photos/excavator-training-1on1.jpg";
 import topconGpsExcavator from "@/assets/photos/topcon-gps-excavator.jpg";
 import { DiscoveryCallButton } from "@/components/DiscoveryCallButton";
+import { GoogleReviews } from "@/components/GoogleReviews";
+import { faqSchema } from "@/lib/schemas";
 
 const courseOptions = [
   {
@@ -48,35 +49,14 @@ const courseOptions = [
   },
 ];
 
-const testimonials = [
-  {
-    name: "Chris R.",
-    role: "Now working at FMG",
-    text: "The live mine site excavator training was incredible. Operating on a real site gave me the confidence I needed. Got placed within three weeks of finishing.",
-    rating: 5,
-  },
-  {
-    name: "Emma L.",
-    role: "Civil Construction Operator",
-    text: "I did my excavator operator training in Perth with Cailin and it was the best decision. The 1:1 instruction meant I could learn at my pace without any pressure.",
-    rating: 5,
-  },
-  {
-    name: "Matt S.",
-    role: "Mining Operator — Pilbara",
-    text: "Came in with zero experience and left as a certified excavator operator. The trainers are genuinely passionate about getting you work-ready, not just passing a test.",
-    rating: 5,
-  },
-];
-
 const faqs = [
   {
     question: "How do I become an excavator operator in Perth?",
-    answer: "To become an excavator operator in Perth, you need to complete nationally recognised training and obtain your RIIMPO320F or RIIMPO301E certification. At Cailin Mining & Civil, we offer live mine site excavator training in Perth with 1:1 instruction. No prior experience is required for our full training program — we'll take you from beginner to certified excavator operator, ready for employment across Perth's mining and civil construction sectors.",
+    answer: "To become an excavator operator in Perth, you need to complete nationally recognised training and obtain your RIIMPO320F or RIIMPO301E certification. At Cailin Mining & Civil, we offer live mine site excavator training in Perth with 1:1 instruction. No prior experience is required for our full training program — we'll take you from beginner to certified excavator operator, with practical skills for Perth's mining and civil construction sectors.",
   },
   {
     question: "What qualifications do I need to be an excavator operator?",
-    answer: "You need a nationally recognised Statement of Attainment for RIIMPO320F (Conduct civil construction excavator operations) and/or RIIMPO301E (Conduct excavator operations). Our excavator operator training in Perth covers both units. You'll also need a current White Card (construction induction) for most sites. We can guide you through the full process from training to employment.",
+    answer: "You need a nationally recognised Statement of Attainment for RIIMPO320F (Conduct civil construction excavator operations) and/or RIIMPO301E (Conduct excavator operations). Our excavator operator training in Perth covers both units. You'll also need a current White Card (construction induction) for most sites. We can guide you through the training process.",
   },
   {
     question: "How long does excavator operator training take in Perth?",
@@ -84,7 +64,7 @@ const faqs = [
   },
   {
     question: "What's the job outlook for excavator operators in Perth?",
-    answer: "Perth's mining and civil construction sectors are booming, with strong demand for qualified excavator operators across the Pilbara, Goldfields, and metro civil projects. Salaries for excavator operators in Perth typically range from $80,000 to $150,000+ depending on experience and roster. Our 60% job placement rate means we actively connect graduates with employers.",
+    answer: "Perth's mining and civil construction sectors are booming, with strong demand for qualified excavator operators across the Pilbara, Goldfields, and metro civil projects. Salaries for excavator operators in Perth typically range from $80,000 to $150,000+ depending on experience and roster. Completing training does not guarantee employment.",
   },
   {
     question: "Is GPS excavator training available?",
@@ -100,117 +80,33 @@ const faqs = [
   },
 ];
 
+const courseSchema = {
+  "@context": "https://schema.org",
+  "@type": "Course",
+  name: "Excavator Operator Training Perth (RIIMPO320F & RIIMPO301E)",
+  description:
+    "Live mine site excavator operator training in Perth. Nationally recognised RIIMPO320F & RIIMPO301E certification with 1:1 instruction.",
+  url: "https://www.cailinminingcivil.com/courses/excavator-training-perth",
+  provider: { "@id": "https://www.cailinminingcivil.com/#business" },
+  hasCourseInstance: [
+    { "@type": "CourseInstance", courseMode: "onsite", location: { "@type": "Place", name: "Live Mine Site, Perth WA" } },
+  ],
+  offers: [
+    { "@type": "Offer", price: "650", priceCurrency: "AUD", name: "Short Course" },
+    { "@type": "Offer", price: "2500", priceCurrency: "AUD", name: "Full Day Training" },
+    { "@type": "Offer", price: "350", priceCurrency: "AUD", name: "RPL Assessment" },
+  ],
+  educationalCredentialAwarded: "RIIMPO320F & RIIMPO301E — Conduct Excavator Operations",
+};
+
 const ExcavatorTrainingPerth = () => {
-  useEffect(() => {
-    document.title = "Excavator Operator Training Perth | Excavator Course | Cailin";
-
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-      metaDesc.setAttribute("content", "Become a certified excavator operator in Perth. Live mine site training, 1:1 instruction, RIIMPO certification. Book now - 0483 951 501");
-    }
-
-    const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) {
-      canonical.setAttribute("href", "https://www.cailinminingcivil.com/courses/excavator-training-perth");
-    }
-
-    // Course schema
-    const courseSchema = document.createElement("script");
-    courseSchema.type = "application/ld+json";
-    courseSchema.text = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Course",
-      "name": "Excavator Operator Training Perth - RIIMPO Certification",
-      "description": "Live mine site excavator operator training in Perth. Nationally recognised RIIMPO320F & RIIMPO301E certification with 1:1 instruction and 60% job placement.",
-      "provider": {
-        "@type": "Organization",
-        "name": "Cailin Mining & Civil",
-        "url": "https://www.cailinminingcivil.com",
-        "telephone": "0483 951 501",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Perth",
-          "addressRegion": "WA",
-          "addressCountry": "AU",
-        },
-      },
-      "hasCourseInstance": [
-        {
-          "@type": "CourseInstance",
-          "courseMode": "onsite",
-          "location": {
-            "@type": "Place",
-            "name": "Live Mine Site, Perth WA",
-          },
-        },
-      ],
-      "offers": [
-        { "@type": "Offer", "price": "650", "priceCurrency": "AUD", "name": "Short Course" },
-        { "@type": "Offer", "price": "2500", "priceCurrency": "AUD", "name": "Full Day Training" },
-        { "@type": "Offer", "price": "350", "priceCurrency": "AUD", "name": "RPL Assessment" },
-      ],
-      "educationalCredentialAwarded": "RIIMPO320F & RIIMPO301E — Conduct Excavator Operations",
-    });
-    document.head.appendChild(courseSchema);
-
-    // LocalBusiness schema
-    const businessSchema = document.createElement("script");
-    businessSchema.type = "application/ld+json";
-    businessSchema.text = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "LocalBusiness",
-      "name": "Cailin Mining & Civil",
-      "description": "Perth's leading excavator operator training provider. Live mine site excavator training with 1:1 instruction and nationally recognised RIIMPO certification.",
-      "url": "https://www.cailinminingcivil.com",
-      "telephone": "+61483951501",
-      "image": "https://www.cailinminingcivil.com/images/social.jpg",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Perth",
-        "addressRegion": "Western Australia",
-        "addressCountry": "AU",
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": -31.9505,
-        "longitude": 115.8605,
-      },
-      "areaServed": {
-        "@type": "State",
-        "name": "Western Australia",
-        "description": "WA mining sites including Pilbara, Goldfields, and Perth metro civil projects",
-      },
-      "makesOffer": {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Excavator Operator Training Perth",
-          "description": "Live mine site excavator training in Perth with RIIMPO320F & RIIMPO301E certification. 1:1 instruction, unlimited hours, and 60% job placement rate.",
-          "serviceType": "Vocational Training",
-        },
-      },
-      "priceRange": "$350 - $2,500",
-      "openingHours": "Mo-Fr 07:00-17:00",
-      "sameAs": [
-        "https://www.facebook.com/cailinminingcivil",
-        "https://www.instagram.com/cailinminingcivil",
-      ],
-    });
-    document.head.appendChild(businessSchema);
-
-    return () => {
-      document.head.removeChild(courseSchema);
-      document.head.removeChild(businessSchema);
-    };
-  }, []);
-
   return (
     <Layout>
       <SEO
-        title="Excavator Operator Training Perth | Cailin Mining & Civil"
-        description="1:1 live mine site excavator operator training in Perth. RIIMPO320F & RIIMPO301E with unlimited training hours and job placement support."
+        title="Excavator Training Perth | RIIMPO320F & RIIMPO301E | Cailin"
+        description="1:1 live mine site excavator training in Perth. Get your nationally recognised RIIMPO320F & RIIMPO301E excavator ticket with hands-on time on real machines."
         path="/courses/excavator-training-perth"
-        jsonLd={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(f => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) }}
+        jsonLd={[courseSchema, faqSchema(faqs)]}
       />
       {/* Hero */}
       <section className="relative py-32 overflow-hidden">
@@ -223,7 +119,7 @@ const ExcavatorTrainingPerth = () => {
             </h1>
             <p className="text-muted-foreground text-lg mb-6">
               Become a certified excavator operator in Perth with live mine site training.
-              1:1 instruction, nationally recognised RIIMPO certification, and 60% job placement rate.
+              1:1 instruction and nationally recognised RIIMPO320F & RIIMPO301E certification.
             </p>
             <p className="text-xs text-muted-foreground mb-6">RIIMPO320F & RIIMPO301E</p>
             <div className="flex flex-wrap justify-center gap-4">
@@ -313,15 +209,15 @@ const ExcavatorTrainingPerth = () => {
                 excavator training in Perth happens exclusively on live mine sites.
               </p>
               <p className="text-muted-foreground mb-6">
-                This approach produces genuinely competent excavator operators. Perth employers know that Cailin graduates 
-                arrive on site ready to contribute from day one — which is why we maintain a 60% job placement rate.
+                This approach produces genuinely competent excavator operators. Training on real machines in real 
+                conditions builds practical skills and confidence.
               </p>
               <ul className="space-y-3">
                 {[
                   "Operate real excavators on genuine mine site terrain",
                   "1:1 instruction — your trainer's full attention, every session",
                   "Learn GPS-guided excavation (Topcon specialist training available)",
-                  "Build job-ready confidence that employers value",
+                  "Build practical confidence on real machinery",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-3">
                     <CheckCircle className="w-5 h-5 text-primary shrink-0 mt-0.5" />
@@ -409,9 +305,9 @@ const ExcavatorTrainingPerth = () => {
                 <p className="text-muted-foreground text-sm mt-1">For excavator operators in Perth & WA</p>
               </div>
               <div className="bg-card border border-border rounded-xl p-6 text-center">
-                <p className="font-display text-3xl text-primary mb-2">60%</p>
-                <p className="text-foreground font-medium">Job Placement Rate</p>
-                <p className="text-muted-foreground text-sm mt-1">Graduates placed into excavator operator roles</p>
+                <p className="font-display text-3xl text-primary mb-2">1:1</p>
+                <p className="text-foreground font-medium">Training Ratio</p>
+                <p className="text-muted-foreground text-sm mt-1">Your trainer's full attention on the machine</p>
               </div>
               <div className="bg-card border border-border rounded-xl p-6 text-center">
                 <p className="font-display text-3xl text-primary mb-2">High Demand</p>
@@ -420,35 +316,15 @@ const ExcavatorTrainingPerth = () => {
               </div>
             </div>
             <p className="text-muted-foreground text-center text-sm">
-              As a certified excavator operator in Perth, you'll be eligible for roles with major mining companies, 
-              civil contractors, and labour hire firms. Our industry connections help place you directly into work.
+              A nationally recognised excavator ticket is a common requirement for operator roles with mining companies, 
+              civil contractors, and labour hire firms. Completing training does not guarantee employment.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="py-20">
-        <div className="container mx-auto px-4">
-          <h2 className="font-display text-4xl text-foreground text-center mb-12">
-            What Our Excavator Training Graduates Say
-          </h2>
-          <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-            {testimonials.map((t) => (
-              <div key={t.name} className="bg-card border border-border rounded-2xl p-6">
-                <div className="flex gap-1 mb-3">
-                  {Array.from({ length: t.rating }).map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-primary text-primary" />
-                  ))}
-                </div>
-                <p className="text-foreground text-sm mb-4 italic">"{t.text}"</p>
-                <p className="text-foreground font-medium">{t.name}</p>
-                <p className="text-muted-foreground text-xs">{t.role}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Genuine student reviews (live Google Reviews feed) */}
+      <GoogleReviews />
 
       {/* Why Cailin strip */}
       <section className="py-12 border-y border-border">
@@ -534,7 +410,7 @@ const ExcavatorTrainingPerth = () => {
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-8">
             Start your excavator training in Perth today with Western Australia's leading operator training provider. 
-            Live mine site training, 1:1 instruction, and real job placement.
+            Live mine site training, 1:1 instruction, and nationally recognised certification.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Button asChild variant="hero" size="xl">

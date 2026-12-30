@@ -12,3 +12,7 @@
 
 ## Ad landing pages
 - Standalone landing pages (e.g. `/starter-bundle-booking`) render without `Layout`, stay out of navigation and the sitemap, and report events through `src/lib/landingTracking.ts`; an enquiry is recorded only on the thank-you page the GHL form redirects to, never on a submit click, so conversions reflect confirmed submissions.
+
+## SEO metadata
+- Page titles, descriptions, canonicals and JSON-LD go through `<SEO>` only (never `document.title`/DOM injection in effects), so the prerendered HTML crawlers read matches the browser; the single business entity lives in `index.html` (`#business`) and page schema references it by `@id`.
+- A page that duplicates another keeps its route but sets `canonicalPath` on `<SEO>` and is left out of `scripts/generate-sitemap.ts` and `public/llms.txt`; the sitemap lists canonical URLs only, dated from git history or the post, never the build date.

@@ -68,12 +68,12 @@ const courseCategories = [
     id: "bundles",
     title: "Starter Bundles",
     subtitle: "Multi-Ticket Programs",
-    description: "Double or triple your employment opportunities. Get 1:1 training on a live mine site. Includes Return for Free eligibility.",
+    description: "Gain multiple machine tickets in one program. Get 1:1 training on a live mine site. Includes Return for Free eligibility.",
     price: "$2,500",
     priceNote: "Return for Free Included",
     image: bundlesHero,
     link: "/courses/bundles",
-    features: ["2-3x more employable", "1:1 instruction", "Multiple certifications", "Return for Free eligibility"],
+    features: ["Practical machine time", "1:1 instruction", "Multiple certifications", "Return for Free eligibility"],
     icon: Users,
   },
   {
@@ -92,7 +92,7 @@ const courseCategories = [
     id: "voc",
     title: "Verification of Competency",
     subtitle: "Already Qualified?",
-    description: "Verify your existing competency. Perfect for those with existing qualifications wanting to boost employability.",
+    description: "Verify your existing competency. Perfect for those with existing qualifications wanting to confirm their current skills.",
     price: "Quick Assessment",
     priceNote: "~30 minutes",
     image: vocHero,
@@ -110,7 +110,7 @@ const individualMachines = [
     code: "RIIMPO320F & RIIMPO301E",
     description: "Comprehensive excavator training for civil construction. Learn safe operation, loading, trenching, and more.",
     image: excavatorOperation,
-    link: "/courses/excavator",
+    link: "/courses/excavator-training-perth",
   },
   {
     id: "wheel-loader",
@@ -124,9 +124,9 @@ const individualMachines = [
     id: "moxy",
     title: "Moxy Training Perth — Articulated Dump Truck",
     code: "RIIMPO337E",
-    description: "Live mine site moxy training in Perth for articulated haul truck operations. 1:1 instruction with job placement.",
+    description: "Live mine site moxy training in Perth for articulated haul truck operations. 1:1 instruction on working machines.",
     image: articulatedDumptruck,
-    link: "/courses/moxy",
+    link: "/courses/moxy-training-perth",
     alt: "Moxy training Perth — articulated dump truck on live mine site",
   },
   {
@@ -198,14 +198,14 @@ const Courses = () => {
         description="Nationally recognised machine operator courses in Perth. Excavator, loader, moxy, roller and watercart training with 1:1 live mine site instruction."
         path="/courses"
         jsonLd={servicesItemList([
-          { name: "Excavator Training (RIIMPO320F)", path: "/courses/excavator", description: "Nationally recognised excavator operator training on a live mine site." },
+          { name: "Excavator Training (RIIMPO320F)", path: "/courses/excavator-training-perth", description: "Nationally recognised excavator operator training on a live mine site." },
           { name: "Front End Loader Training (RIIMPO304E)", path: "/courses/wheel-loader", description: "Nationally recognised wheel loader training in Perth." },
-          { name: "Moxy Articulated Dump Truck (RIIMPO337E)", path: "/courses/moxy", description: "Articulated dump truck (moxy) ticket with live site instruction." },
+          { name: "Moxy Articulated Dump Truck (RIIMPO337E)", path: "/courses/moxy-training-perth", description: "Articulated dump truck (moxy) ticket with live site instruction." },
           { name: "Roller Operator Training (RIIMPO317F)", path: "/courses/roller", description: "Roller operator certification for compaction and civil works." },
           { name: "Watercart Training (RIIMPO206D)", path: "/courses/watercart", description: "Bulk water truck operations training for mining and civil sites." },
           { name: "Integrated Tool Carrier Fork Training (RIIHAN311F)", path: "/courses/integrated-tool-carrier", description: "ITC fork attachment short course." },
           
-          { name: "Rigid Haul Truck Traineeship", path: "/rigid-haul-truck-traineeship", description: "Live mine site rigid haul truck traineeship with no prior experience required." },
+          { name: "Rigid Haul Truck Traineeship", path: "/rigid-haul-truck-booking", description: "Live mine site rigid haul truck traineeship with no prior experience required." },
           { name: "Recognition of Prior Learning (RPL)", path: "/rpl", description: "Convert prior experience or expired tickets into recognised Australian qualifications." },
         ])}
       />
@@ -217,7 +217,7 @@ const Courses = () => {
           <div className="max-w-3xl mx-auto text-center">
             <p className="text-primary font-medium tracking-widest uppercase mb-4">Training Programs</p>
             <h1 className="font-display text-5xl md:text-6xl text-foreground mb-6">
-              Machine Operator Courses
+              Machine Operator Courses Perth
             </h1>
             <p className="text-muted-foreground text-lg">
               Get nationally recognised qualifications with training options to suit every experience level. 
@@ -362,7 +362,7 @@ const Courses = () => {
                 </tr>
                 <tr className="border-b border-border">
                   <td className="p-4 text-foreground font-medium">Starter Bundles</td>
-                  <td className="p-4 text-muted-foreground">2-3x more employable — includes Return for Free</td>
+                  <td className="p-4 text-muted-foreground">Multiple machine tickets — includes Return for Free</td>
                   <td className="p-4 text-muted-foreground">Set hours per machine</td>
                   <td className="p-4 text-primary font-semibold">$2,500</td>
                 </tr>

@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import fs from "fs";
 import { pathToFileURL } from "url";
+import { staticBlogPosts } from "./src/data/blogPosts";
 
 // Routes to statically pre-render at build time so bots and AI crawlers
 // (GPTBot, ChatGPT-User, PerplexityBot, ClaudeBot, Google-Extended, etc.)
@@ -37,6 +38,7 @@ const PRERENDER_ROUTES = [
   "/ambassador",
   "/ambassador/thank-you",
   "/returning-student",
+  "/free-returns",
   "/free-return-policy",
   "/refresher-training",
   "/rigid-haul-truck-application",
@@ -49,6 +51,8 @@ const PRERENDER_ROUTES = [
   "/starter-bundle-training/thank-you",
   "/faq",
   "/migration",
+  // Published blog posts, so crawlers get each post's own title and canonical.
+  ...staticBlogPosts.filter((post) => post.published).map((post) => `/blog/${post.slug}`),
 ];
 
 function prerenderPlugin(): Plugin {

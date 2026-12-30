@@ -50,8 +50,8 @@ const faqs = [
     answer: "You'll receive a nationally recognised Statement of Attainment issued by Cailin Training (RTO 46489), which is recognised by employers across Australia.",
   },
   {
-    question: "Do you help with job placement?",
-    answer: "Yes! We have 100+ affiliate employers. After completing your training, you'll have access to our recruitment portal with direct job referrals and references. 60% of our graduates secure employment.",
+    question: "Will I get a job after completing the training?",
+    answer: "Completing our training does not guarantee employment. Our courses focus on practical skills and nationally recognised qualifications. Graduates can register through our Recruitment Portal to access potential employment opportunities.",
   },
   {
     question: "What if I already have experience?",

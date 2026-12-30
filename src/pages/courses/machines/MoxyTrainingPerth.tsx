@@ -1,10 +1,9 @@
 import { decorateBookingUrl } from "@/lib/bookingTracking";
-import { useEffect } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { SEO } from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { HeroImage } from "@/components/ui/hero-image";
-import { CheckCircle, Clock, Award, Users, Banknote, HelpCircle, Phone, MapPin, Star, Briefcase, AlertCircle } from "lucide-react";
+import { CheckCircle, Clock, Award, Users, Banknote, HelpCircle, Phone, MapPin, Briefcase, AlertCircle } from "lucide-react";
 import { Link } from "react-router-dom";
 import { BookLink } from "@/components/BookLink";
 import {
@@ -22,6 +21,8 @@ import loaderDumptruckWide from "@/assets/photos/loader-dumptruck-wide.jpg";
 import loaderDumptruckFramed from "@/assets/photos/loader-dumptruck-framed.jpg";
 import rigidHaulTruck from "@/assets/photos/rigid-haul-truck.jpg";
 import { DiscoveryCallButton } from "@/components/DiscoveryCallButton";
+import { GoogleReviews } from "@/components/GoogleReviews";
+import { faqSchema } from "@/lib/schemas";
 
 const courseOptions = [
   {
@@ -51,33 +52,6 @@ const courseOptions = [
   },
 ];
 
-const testimonials = [
-  {
-    name: "Jake M.",
-    role: "Now working at Roy Hill",
-    text: "The live mine site moxy training in Perth made all the difference. I walked onto my first job confident because I'd already operated on a real site. Best investment I've made.",
-    rating: 5,
-  },
-  {
-    name: "Sarah T.",
-    role: "Civil Construction Operator",
-    text: "As a woman entering the industry, I was nervous about moxy training. The 1:1 instruction in Perth meant I got personalised attention and never felt rushed. Got my moxy ticket and a job within two weeks.",
-    rating: 5,
-  },
-  {
-    name: "Daniel K.",
-    role: "Mining Operator — Pilbara FIFO",
-    text: "Did the full day moxy training in Perth and got placed on a mine site straight after. The trainers actually care about getting you work-ready, not just ticking boxes. Now earning $130K on a 2/1 roster.",
-    rating: 5,
-  },
-  {
-    name: "Priya N.",
-    role: "Civil Operator — Perth Metro",
-    text: "I compared every moxy training provider in Perth before choosing Cailin. The live mine site experience is unmatched — I felt prepared from day one on the job. Highly recommend.",
-    rating: 5,
-  },
-];
-
 const faqs = [
   {
     question: "What qualification do I get from moxy training in Perth?",
@@ -93,11 +67,11 @@ const faqs = [
   },
   {
     question: "Why is live mine site moxy training in Perth better than simulation?",
-    answer: "Simulation can't replicate real terrain, dust, gradient changes, or working alongside other heavy equipment. Our Perth moxy training takes place on an active mine site, so you experience genuine conditions from day one — making you immediately employable. Perth employers specifically value live site experience.",
+    answer: "Simulation can't replicate real terrain, dust, gradient changes, or working alongside other heavy equipment. Our Perth moxy training takes place on an active mine site, so you experience genuine conditions from day one — building practical skills and confidence on real machinery.",
   },
   {
-    question: "Do you help with job placement after moxy training?",
-    answer: "Yes! We have a 60% job placement rate for our Perth moxy training graduates. Our industry connections across Perth's mining sector mean we actively refer graduates to employers looking for certified moxy operators. Many of our graduates are working within weeks of completing training.",
+    question: "Does moxy training guarantee a job?",
+    answer: "No. Completing training does not guarantee employment. Our moxy training in Perth focuses on practical skills, real seat time and a nationally recognised RIIMPO337E qualification. Graduates can register through our Recruitment Portal to access potential employment opportunities.",
   },
   {
     question: "Is government funding available for moxy training in Perth?",
@@ -117,116 +91,33 @@ const faqs = [
   },
 ];
 
+const courseSchema = {
+  "@context": "https://schema.org",
+  "@type": "Course",
+  name: "Moxy Training Perth — Articulated Dump Truck (RIIMPO337E)",
+  description:
+    "Live mine site moxy (articulated dump truck) training in Perth. Nationally recognised RIIMPO337E certification with 1:1 instruction.",
+  url: "https://www.cailinminingcivil.com/courses/moxy-training-perth",
+  provider: { "@id": "https://www.cailinminingcivil.com/#business" },
+  hasCourseInstance: [
+    { "@type": "CourseInstance", courseMode: "onsite", location: { "@type": "Place", name: "Live Mine Site, Perth WA" } },
+  ],
+  offers: [
+    { "@type": "Offer", price: "650", priceCurrency: "AUD", name: "Short Course" },
+    { "@type": "Offer", price: "2500", priceCurrency: "AUD", name: "Full Day Training" },
+    { "@type": "Offer", price: "350", priceCurrency: "AUD", name: "RPL Assessment" },
+  ],
+  educationalCredentialAwarded: "RIIMPO337E — Conduct Articulated Haul Truck Operations",
+};
+
 const MoxyTrainingPerth = () => {
-  useEffect(() => {
-    document.title = "Moxy Training Perth | Articulated Dump Truck Course | Live Mine Site";
-
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-      metaDesc.setAttribute("content", "Perth's #1 live mine site moxy training. Get certified on real articulated dump trucks. 1:1 instruction, 60% job placement. Book now - 0483 951 501");
-    }
-
-    const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) {
-      canonical.setAttribute("href", "https://www.cailinminingcivil.com/courses/moxy-training-perth");
-    }
-
-    // Course schema markup
-    const courseSchema = document.createElement("script");
-    courseSchema.type = "application/ld+json";
-    courseSchema.text = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Course",
-      "name": "Moxy Training Perth - Articulated Dump Truck Certification",
-      "description": "Live mine site moxy (articulated dump truck) training in Perth. Nationally recognised RIIMPO337E certification with 1:1 instruction.",
-      "provider": {
-        "@type": "Organization",
-        "name": "Cailin Mining & Civil",
-        "url": "https://www.cailinminingcivil.com",
-        "telephone": "0483 951 501",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Perth",
-          "addressRegion": "WA",
-          "addressCountry": "AU",
-        },
-      },
-      "hasCourseInstance": [
-        {
-          "@type": "CourseInstance",
-          "courseMode": "onsite",
-          "location": {
-            "@type": "Place",
-            "name": "Live Mine Site, Perth WA",
-          },
-        },
-      ],
-      "offers": [
-        { "@type": "Offer", "price": "650", "priceCurrency": "AUD", "name": "Short Course" },
-        { "@type": "Offer", "price": "2500", "priceCurrency": "AUD", "name": "Full Day Training" },
-        { "@type": "Offer", "price": "350", "priceCurrency": "AUD", "name": "RPL Assessment" },
-      ],
-      "educationalCredentialAwarded": "RIIMPO337E — Conduct Articulated Haul Truck Operations",
-    });
-    document.head.appendChild(courseSchema);
-
-    // LocalBusiness schema markup
-    const businessSchema = document.createElement("script");
-    businessSchema.type = "application/ld+json";
-    businessSchema.text = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "LocalBusiness",
-      "name": "Cailin Mining & Civil",
-      "description": "Perth's leading moxy and articulated dump truck training provider. Live mine site training with 1:1 instruction and nationally recognised certification.",
-      "url": "https://www.cailinminingcivil.com",
-      "telephone": "+61483951501",
-      "image": "https://www.cailinminingcivil.com/images/social.jpg",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Perth",
-        "addressRegion": "Western Australia",
-        "addressCountry": "AU",
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": -31.9505,
-        "longitude": 115.8605,
-      },
-      "areaServed": {
-        "@type": "State",
-        "name": "Western Australia",
-        "description": "WA mining sites including Pilbara, Goldfields, and Perth metro civil projects",
-      },
-      "makesOffer": {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Moxy / Articulated Dump Truck Training",
-          "description": "Live mine site moxy training in Perth with RIIMPO337E certification. 1:1 instruction, unlimited hours, and 60% job placement rate.",
-          "serviceType": "Vocational Training",
-        },
-      },
-      "priceRange": "$350 - $2,500",
-      "openingHours": "Mo-Fr 07:00-17:00",
-      "sameAs": [
-        "https://www.facebook.com/cailinminingcivil",
-        "https://www.instagram.com/cailinminingcivil",
-      ],
-    });
-    document.head.appendChild(businessSchema);
-
-    return () => {
-      document.head.removeChild(courseSchema);
-      document.head.removeChild(businessSchema);
-    };
-  }, []);
-
   return (
     <Layout>
       <SEO
-        title="Moxy Training Perth | Articulated Dump Truck | Cailin"
-        description="Live mine site moxy training in Perth. Articulated dump truck (RIIMPO337E) with 1:1 instruction and job placement support across WA mining."
+        title="Moxy Training Perth | RIIMPO337E Dump Truck Ticket | Cailin"
+        description="Live mine site moxy training in Perth. Get your articulated dump truck ticket (RIIMPO337E) with 1:1 instruction and real seat time on working machines."
         path="/courses/moxy-training-perth"
+        jsonLd={[courseSchema, faqSchema(faqs)]}
       />
       {/* Hero */}
       <section className="relative py-32 overflow-hidden">
@@ -239,7 +130,7 @@ const MoxyTrainingPerth = () => {
             </h1>
             <p className="text-muted-foreground text-lg mb-6">
               Get certified to operate articulated dump trucks on a real mine site in Perth. 
-              1:1 instruction, nationally recognised RIIMPO337E qualification, and 60% job placement rate.
+              1:1 instruction and a nationally recognised RIIMPO337E qualification.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Button asChild variant="hero" size="xl">
@@ -340,20 +231,18 @@ const MoxyTrainingPerth = () => {
               <p className="text-muted-foreground mb-4">
                 At Cailin Mining & Civil, our <strong className="text-foreground">moxy training in Perth</strong> happens 
                 exclusively on live mine sites. This means from your first session, you're building real-world skills 
-                that Perth mining employers actually value. It's why our graduates have a 60% job placement rate — they arrive on 
-                site already experienced.
+                and confidence on working machinery.
               </p>
               <p className="text-muted-foreground mb-6">
-                Perth mining companies like BHP, Rio Tinto, FMG, and Roy Hill specifically seek operators trained on 
-                live sites. When you complete your <strong className="text-foreground">moxy training in Perth</strong> with Cailin, 
-                your experience is immediately recognised as genuine operational competency — not just a paper qualification.
+                When you complete your <strong className="text-foreground">moxy training in Perth</strong> with Cailin, 
+                you leave with genuine hands-on experience — not just a paper qualification.
               </p>
               <ul className="space-y-3">
                 {[
                   "Train on real terrain with genuine Perth mine site conditions",
                   "Experience working alongside other heavy equipment operators",
                   "Learn radio protocols and traffic management used on WA sites",
-                  "Build confidence that translates directly to Perth mining employment",
+                  "Build confidence operating real machinery in real conditions",
                   "1:1 instruction — your trainer's full attention, every session",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-3">
@@ -483,22 +372,21 @@ const MoxyTrainingPerth = () => {
           <p className="text-muted-foreground mb-4">
             Entry-level moxy operators in Perth typically earn between <strong className="text-foreground">$80,000 – $120,000 per year</strong>, 
             with experienced operators on FIFO rosters earning <strong className="text-foreground">$150,000+</strong>. The combination of a moxy ticket 
-            with complementary qualifications like roller and watercart makes you even more employable across Perth's mining sector.
+            with complementary qualifications like roller and watercart broadens the range of machines you are qualified to operate.
           </p>
           <p className="text-muted-foreground mb-4">
-            Major Perth-based employers including BHP, Rio Tinto, FMG, Roy Hill, and numerous labour hire companies 
-            are actively recruiting certified moxy operators year-round. Civil construction projects across Perth metro — 
+            Mining operations and labour hire companies across Western Australia regularly use articulated dump truck 
+            operators. Civil construction projects across Perth metro — 
             including road works, subdivisions, and infrastructure projects — also rely heavily on articulated dump truck operators.
           </p>
           <p className="text-muted-foreground mb-6">
-            At Cailin Mining & Civil, we don't just provide <strong className="text-foreground">moxy training in Perth</strong> — we actively connect graduates with employers. 
-            Our program has a 60% job placement rate because 
-            employers trust that our graduates have genuine, hands-on experience from live mine site training.
+            At Cailin Mining & Civil, our <strong className="text-foreground">moxy training in Perth</strong> focuses on genuine, hands-on experience 
+            from live mine site training. Completing training does not guarantee employment.
           </p>
           <div className="grid md:grid-cols-2 gap-4 mb-6">
             <div className="flex items-center gap-2 bg-card border border-border rounded-xl px-5 py-3">
               <MapPin className="w-4 h-4 text-primary shrink-0" />
-              <span className="text-foreground text-sm font-medium">Pilbara Iron Ore — BHP, Rio Tinto, FMG</span>
+              <span className="text-foreground text-sm font-medium">Pilbara — Iron Ore Mining</span>
             </div>
             <div className="flex items-center gap-2 bg-card border border-border rounded-xl px-5 py-3">
               <MapPin className="w-4 h-4 text-primary shrink-0" />
@@ -516,28 +404,8 @@ const MoxyTrainingPerth = () => {
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="py-20 bg-secondary">
-        <div className="container mx-auto px-4">
-          <h2 className="font-display text-4xl text-foreground mb-12 text-center">
-            What Our Perth Moxy Training Graduates Say
-          </h2>
-          <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-            {testimonials.map((t) => (
-              <div key={t.name} className="bg-card border border-border rounded-2xl p-6">
-                <div className="flex gap-1 mb-4">
-                  {Array.from({ length: t.rating }).map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-primary text-primary" />
-                  ))}
-                </div>
-                <p className="text-foreground text-sm mb-4 italic">"{t.text}"</p>
-                <p className="text-foreground font-semibold text-sm">{t.name}</p>
-                <p className="text-muted-foreground text-xs">{t.role}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Genuine student reviews (live Google Reviews feed) */}
+      <GoogleReviews />
 
       {/* Perth-specific training details */}
       <section className="py-20">
@@ -553,9 +421,8 @@ const MoxyTrainingPerth = () => {
                 mine site — not a controlled yard, not a simulator, and not a group session with 15 other students.
               </p>
               <p className="text-muted-foreground mb-4">
-                Our Perth moxy training is recognised by over 100 affiliate employers across Western Australia. 
-                When you graduate from Cailin, you don't just get a certificate — you get a direct pathway to employment 
-                through our extensive industry network spanning the Pilbara, Goldfields, and Perth metro regions.
+                When you graduate from Cailin, you don't just get a certificate — you leave with real seat time on a 
+                working articulated dump truck and the confidence that comes with it.
               </p>
               <p className="text-muted-foreground">
                 We're a registered training organisation (RTO 46489) delivering nationally recognised qualifications. 
@@ -592,10 +459,6 @@ const MoxyTrainingPerth = () => {
               <span className="text-foreground font-medium">Live Mine Site Training</span>
             </div>
             <div className="flex items-center gap-3">
-              <Star className="w-5 h-5 text-primary" />
-              <span className="text-foreground font-medium">60% Job Placement</span>
-            </div>
-            <div className="flex items-center gap-3">
               <MapPin className="w-5 h-5 text-primary" />
               <span className="text-foreground font-medium">Perth, Western Australia</span>
             </div>
@@ -607,10 +470,10 @@ const MoxyTrainingPerth = () => {
       <section className="py-20 bg-secondary">
         <div className="container mx-auto px-4">
           <h2 className="font-display text-4xl text-foreground mb-4 text-center">
-            Combine Your Moxy Ticket for Maximum Employability in Perth
+            Combine Your Moxy Ticket With Other Machine Courses in Perth
           </h2>
           <p className="text-muted-foreground text-center max-w-2xl mx-auto mb-10">
-            Perth mining employers prefer operators with multiple machine tickets. These courses pair perfectly with your moxy training.
+            These courses pair well with your moxy training.
           </p>
           <div className="grid md:grid-cols-4 gap-6 max-w-5xl mx-auto">
             <Link to="/courses/roller" className="bg-card border border-border rounded-2xl p-6 text-center hover:border-primary transition-colors">
@@ -672,7 +535,7 @@ const MoxyTrainingPerth = () => {
             Ready to Start Your Moxy Training in Perth?
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-8">
-            Join hundreds of graduates who've launched mining careers through Perth's leading live mine site 
+            Join the students who've trained through Perth's leading live mine site 
             moxy training program. Book today or call us for a free consultation.
           </p>
           <div className="flex flex-wrap justify-center gap-4">

@@ -29,6 +29,9 @@ const BlogPost = () => {
       return data ?? staticBlogPosts.find((staticPost) => staticPost.slug === slug) ?? null;
     },
     enabled: !!slug,
+    // Show the bundled copy straight away so the pre-built page (what search
+    // engines read) carries the post's own title, description and canonical.
+    placeholderData: () => staticBlogPosts.find((staticPost) => staticPost.slug === slug),
   });
 
   const { data: relatedPosts } = useQuery({

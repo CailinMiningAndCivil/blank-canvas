@@ -49,7 +49,7 @@ const FullDay = () => {
   return (
     <Layout>
       <SEO
-        title="Full Day Machine Operator Training Perth | Cailin Mining & Civil"
+        title="Full Day Machine Operator Training Perth | Cailin"
         description="Full day 1:1 machine operator training in Perth on a live mine site. Master one machine with unlimited free returns. Starts at $1,300."
         path="/courses/full-day"
       />
@@ -61,7 +61,7 @@ const FullDay = () => {
           <div className="max-w-3xl mx-auto text-center">
             <p className="text-primary font-medium tracking-widest uppercase mb-4">Unlimited Return Training</p>
             <h1 className="font-display text-5xl md:text-6xl text-foreground mb-6">
-              Full Day Course
+              Full Day Training Perth
             </h1>
             <p className="text-muted-foreground text-lg mb-8">
               Master any single machine with unlimited return training. Train until you're fully confident 

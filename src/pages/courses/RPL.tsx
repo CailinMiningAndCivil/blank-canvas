@@ -31,8 +31,8 @@ const RPL = () => {
   return (
     <Layout>
       <SEO
-        title="RPL Machine Operator Assessments Perth | Cailin Mining & Civil"
-        description="Recognition of Prior Learning (RPL) assessments in Perth. Convert experience, expired tickets or overseas qualifications into recognised Australian machine operator certifications from $350."
+        title="RPL Machine Operator Assessments Perth | Cailin"
+        description="Recognition of Prior Learning (RPL) assessments in Perth. Convert experience, expired or overseas tickets into recognised machine operator qualifications from $350."
         path="/rpl"
         jsonLd={serviceSchema({
           name: "Recognition of Prior Learning (RPL) Assessments",

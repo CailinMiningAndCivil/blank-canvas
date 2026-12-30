@@ -29,7 +29,7 @@ const values = [
   {
     icon: Heart,
     title: "Student Success",
-    description: "Your career success is our priority, from training through to job placement.",
+    description: "Your success is our priority, from your first session through to your qualification.",
   },
 ];
 
@@ -90,8 +90,7 @@ const About = () => {
                 </p>
                 <p>
                   As a Registered Training Organisation (Cailin Training RTO 46489), we deliver 
-                  specialised civil construction and mining machinery training with comprehensive 
-                  job placement assistance. We've helped generate over $180 million in income for our graduates.
+                  specialised civil construction and mining machinery training. We've helped generate over $180 million in income for our graduates.
                 </p>
               </div>
             </div>
@@ -123,12 +122,12 @@ const About = () => {
               <p className="text-muted-foreground text-sm">Students Trained</p>
             </div>
             <div>
-              <p className="font-display text-4xl text-primary">60%</p>
-              <p className="text-muted-foreground text-sm">Employment Rate</p>
+              <p className="font-display text-4xl text-primary">1:1</p>
+              <p className="text-muted-foreground text-sm">Training Ratio</p>
             </div>
             <div>
-              <p className="font-display text-4xl text-primary">100+</p>
-              <p className="text-muted-foreground text-sm">Affiliate Employers</p>
+              <p className="font-display text-4xl text-primary">2024</p>
+              <p className="text-muted-foreground text-sm">Crystal Vision Award Winner</p>
             </div>
           </div>
         </div>

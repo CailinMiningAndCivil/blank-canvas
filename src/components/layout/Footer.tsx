@@ -88,7 +88,7 @@ export const Footer = () => {
             <h4 className="font-display text-xl text-foreground mb-6">Our Courses</h4>
             <ul className="space-y-3">
               <li>
-                <Link to="/courses/excavator" className="text-muted-foreground hover:text-primary transition-colors text-sm">
+                <Link to="/courses/excavator-training-perth" className="text-muted-foreground hover:text-primary transition-colors text-sm">
                   Excavator Training
                 </Link>
               </li>
@@ -98,7 +98,7 @@ export const Footer = () => {
                 </Link>
               </li>
               <li>
-                <Link to="/courses/moxy" className="text-muted-foreground hover:text-primary transition-colors text-sm">
+                <Link to="/courses/moxy-training-perth" className="text-muted-foreground hover:text-primary transition-colors text-sm">
                   Articulated Truck (Moxy)
                 </Link>
               </li>

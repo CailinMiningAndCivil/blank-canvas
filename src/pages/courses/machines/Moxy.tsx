@@ -81,6 +81,7 @@ const Moxy = () => {
         title="Moxy Articulated Dump Truck Training Perth | RIIMPO337E"
         description="Get your moxy (articulated dump truck) ticket in Perth. RIIMPO337E training on a live mine site with 1:1 instruction. Career-ready qualification."
         path="/courses/moxy"
+        canonicalPath="/courses/moxy-training-perth"
         jsonLd={serviceSchema({
           name: "Moxy Articulated Dump Truck Training (RIIMPO337E)",
           description: "Nationally recognised RIIMPO337E articulated dump truck (moxy) training in Perth with 1:1 live mine site instruction.",
@@ -95,7 +96,7 @@ const Moxy = () => {
           <div className="max-w-3xl mx-auto text-center">
             <p className="text-primary font-medium tracking-widest uppercase mb-4">Machine Training</p>
             <h1 className="font-display text-5xl md:text-6xl text-foreground mb-6">
-              Articulated Truck (Moxy)
+              Moxy Training Perth
             </h1>
             <p className="text-muted-foreground text-lg mb-4">
               Get certified to operate articulated haul trucks in mining and civil construction. 

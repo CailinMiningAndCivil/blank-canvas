@@ -27,9 +27,9 @@ const courseLinks = [
 ];
 
 const machineLinks = [
-  { name: "Excavator", path: "/courses/excavator" },
+  { name: "Excavator", path: "/courses/excavator-training-perth" },
   { name: "Wheel Loader", path: "/courses/wheel-loader" },
-  { name: "Articulated Truck (Moxy)", path: "/courses/moxy" },
+  { name: "Articulated Truck (Moxy)", path: "/courses/moxy-training-perth" },
   { name: "Roller", path: "/courses/roller" },
   { name: "Watercart", path: "/courses/watercart" },
   { name: "Integrated Tool Carrier", path: "/courses/integrated-tool-carrier" },

@@ -31,7 +31,7 @@ const machines = [
     code: "RIIMPO320F & RIIMPO301E",
     description: "Comprehensive excavator training for civil construction. Learn safe operation, loading, trenching, and more.",
     image: excavatorOperation,
-    link: "/courses/excavator",
+    link: "/courses/excavator-training-perth",
   },
   {
     title: "Front End Loader Ticket",
@@ -52,7 +52,7 @@ const machines = [
     code: "RIIMPO337E",
     description: "Dump Truck training for articulated haul truck operations. Essential for mining and civil sites.",
     image: articulatedDumptruck,
-    link: "/courses/moxy",
+    link: "/courses/moxy-training-perth",
   },
   {
     title: "Roller Ticket",
@@ -85,13 +85,13 @@ const faqs = [
   },
   {
     question: "What do I receive at the end of the course?",
-    answer: "A nationally recognised Statement of Attainment and a professional work referral from us to help you secure employment.",
+    answer: "A nationally recognised Statement of Attainment.",
   },
 ];
 
 const benefits = [
   "Nationally recognised qualification",
-  "Professional work referral included",
+  "Practical hands-on machinery training",
   "2 hours initial assessment",
   "Upgrade options available",
   "Ideal for career exploration",
@@ -103,8 +103,8 @@ const ShortCourses = () => {
     <Layout>
       
       <SEO
-        title="$650 Short Courses | Cailin Mining & Civil Perth"
-        description="Quick nationally recognised machine operator certification from $650. Perfect for career exploration or fast-tracked tickets."
+        title="Machine Operator Short Courses Perth | Cailin Mining & Civil"
+        description="Short machine operator courses in Perth from $650. Nationally recognised excavator, loader, moxy, roller and watercart tickets with practical training."
         path="/courses/short-courses"
       />
       {/* Hero Section with Image */}
@@ -115,11 +115,11 @@ const ShortCourses = () => {
           <div className="max-w-3xl mx-auto text-center">
             <p className="text-primary font-medium tracking-widest uppercase mb-4">Quick Certification</p>
             <h1 className="font-display text-5xl md:text-6xl text-foreground mb-6">
-              Short Courses
+              Short Courses Perth
             </h1>
             <p className="text-muted-foreground text-lg mb-8">
-              Get a recognised national qualification and professional work referral needed to secure 
-              an operating role in Civil Construction or Mining industry.
+              Get a nationally recognised qualification with practical, hands-on machinery training 
+              for operating roles in the Civil Construction or Mining industry.
             </p>
             <div className="inline-block bg-primary/10 px-8 py-4 rounded-xl">
               <span className="text-primary font-display text-4xl">$650</span>

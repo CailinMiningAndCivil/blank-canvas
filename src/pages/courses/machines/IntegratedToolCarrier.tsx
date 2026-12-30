@@ -75,8 +75,8 @@ const IntegratedToolCarrier = () => {
   return (
     <Layout>
       <SEO
-        title="Integrated Tool Carrier (ITC) Fork Training Perth | Cailin"
-        description="ITC fork attachment training in Perth. $650 short course covering pre-start checks, load handling, operating procedures and safe work practices. RPL available."
+        title="Integrated Tool Carrier Training Perth | RIIHAN311F | Cailin"
+        description="RIIHAN311F integrated tool carrier (ITC) fork training in Perth. $650 short course covering pre-start checks, load handling, operating procedures and safe work practices. RPL available."
         path="/courses/integrated-tool-carrier"
         jsonLd={serviceSchema({
           name: "Integrated Tool Carrier (ITC) Fork Training (RIIHAN311F)",
@@ -95,7 +95,7 @@ const IntegratedToolCarrier = () => {
               Machine Training
             </p>
             <h1 className="font-display text-5xl md:text-6xl text-foreground mb-6">
-              Integrated Tool Carrier Training
+              Integrated Tool Carrier Training Perth
             </h1>
             <p className="text-muted-foreground text-lg mb-4">
               Fork attachment operation on an Integrated Tool Carrier (ITC). Learn safe

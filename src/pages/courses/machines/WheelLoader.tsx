@@ -95,7 +95,7 @@ const WheelLoader = () => {
           <div className="max-w-3xl mx-auto text-center">
             <p className="text-primary font-medium tracking-widest uppercase mb-4">Machine Training</p>
             <h1 className="font-display text-5xl md:text-6xl text-foreground mb-6">
-              Wheel Loader Training
+              Wheel Loader Training Perth
             </h1>
             <p className="text-muted-foreground text-lg mb-4">
               Get certified to operate front-end loaders in mining and civil construction. 

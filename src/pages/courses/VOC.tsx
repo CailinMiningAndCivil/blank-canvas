@@ -109,7 +109,7 @@ const requirements = [
 const benefits = [
   "Quick 30-minute assessment",
   "Industry-recognised verification",
-  "Boost your employability",
+  "Confirm your current skills",
   "Validate your existing skills",
 ];
 
@@ -117,8 +117,8 @@ const VOC = () => {
   return (
     <Layout>
       <SEO
-        title="Verification of Competency (VOC) Perth | Cailin Mining & Civil"
-        description="Fast 30-minute Verification of Competency (VOC) assessments in Perth for qualified machine operators. Fresh professional reference to boost employability."
+        title="Verification of Competency (VOC) Perth | Cailin"
+        description="Fast 30-minute Verification of Competency (VOC) assessments in Perth for qualified machine operators. Confirm your current skills on real machinery."
         path="/courses/voc"
       />
       {/* Hero Section */}
@@ -188,8 +188,8 @@ const VOC = () => {
                     operate safely and competently on site.
                   </p>
                   <p className="text-muted-foreground">
-                    Successful candidates will receive a professional work referral from us, 
-                    demonstrating to employers that your skills have been recently validated.
+                    A successful VOC demonstrates that your skills have been recently validated 
+                    on real machinery.
                   </p>
                 </div>
                 <div>

@@ -7,6 +7,8 @@ interface SEOProps {
   title: string;
   description: string;
   path: string;
+  /** Primary URL when this page duplicates another; defaults to `path`. */
+  canonicalPath?: string;
   image?: string;
   type?: "website" | "article";
   publishedAt?: string;
@@ -17,12 +19,13 @@ export const SEO = ({
   title,
   description,
   path,
+  canonicalPath,
   image,
   type = "website",
   publishedAt,
   jsonLd,
 }: SEOProps) => {
-  const url = `${SITE_URL}${path}`;
+  const url = `${SITE_URL}${canonicalPath ?? path}`;
   const ogImage = image
     ? image.startsWith("http")
       ? image

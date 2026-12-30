@@ -52,8 +52,8 @@ const features = [
 const impactStats = [
   { value: "$180M+", label: "Income Generated for Students" },
   { value: "2,000+", label: "Students Trained" },
-  { value: "60%", label: "Employment Rate" },
-  { value: "100+", label: "Affiliate Employers" },
+  { value: "1:1", label: "Training Ratio" },
+  { value: "2024", label: "Crystal Vision Award Winner" },
 ];
 
 const individualMachines = [
@@ -63,7 +63,7 @@ const individualMachines = [
     code: "RIIMPO320F & RIIMPO301E",
     description: "Comprehensive excavator training for civil construction. Learn safe operation, loading, trenching, and more.",
     image: excavatorNew,
-    link: "/courses/excavator",
+    link: "/courses/excavator-training-perth",
   },
   {
     id: "wheel-loader",
@@ -148,27 +148,10 @@ const Index = () => {
         jsonLd={[
           {
             "@context": "https://schema.org",
-            "@type": "LocalBusiness",
-            name: "Cailin Mining & Civil",
-            url: "https://www.cailinminingcivil.com",
-            telephone: "+61483951501",
-            email: "info@cailinminingcivil.com",
-            image: "https://www.cailinminingcivil.com/images/social.jpg",
-            address: {
-              "@type": "PostalAddress",
-              addressLocality: "Perth",
-              addressRegion: "WA",
-              addressCountry: "AU",
-            },
-            areaServed: "Western Australia",
-            description:
-              "Australia's only award-winning 1:1 live mine site machine operator training. Nationally recognised qualifications delivered by Cailin Training (RTO 46489).",
-          },
-          {
-            "@context": "https://schema.org",
             "@type": "WebSite",
             name: "Cailin Mining & Civil",
             url: "https://www.cailinminingcivil.com",
+            publisher: { "@id": "https://www.cailinminingcivil.com/#business" },
           },
         ]}
       />
@@ -200,8 +183,7 @@ const Index = () => {
               Real Results.
             </h1>
             <p className="text-foreground/90 text-lg md:text-xl max-w-2xl mx-auto mb-10">
-              Join 2,000+ graduates who've launched their mining & civil careers. 
-              60% employment rate.
+              Join 2,000+ graduates who've launched their mining & civil careers.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -272,15 +254,14 @@ const Index = () => {
               </h2>
               <p className="text-muted-foreground text-lg mb-6 leading-relaxed">
                 The only machine training provider in Perth offering 1:1 training on a live mine site. 
-                We specialise in delivering civil construction and mining machinery training with job 
-                placement assistance.
+                We specialise in delivering civil construction and mining machinery training.
               </p>
               <ul className="space-y-4 mb-8">
                 {[
                   "Practical, job-ready experience on live mine sites",
                   "Nationally recognised qualifications",
                   "Unlimited training hours to build confidence",
-                  "Direct job placement assistance",
+                  "1:1 instruction from experienced trainers",
                   "Recognition of Prior Learning (RPL) available",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-3">

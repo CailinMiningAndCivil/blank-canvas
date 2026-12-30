@@ -2,6 +2,7 @@
 const SITE = "https://www.cailinminingcivil.com";
 const PROVIDER = {
   "@type": "Organization",
+  "@id": `${SITE}/#business`,
   name: "Cailin Mining & Civil",
   url: SITE,
   telephone: "+61 483 951 501",

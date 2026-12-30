@@ -31,6 +31,7 @@ const RPLAd = () => {
         title="Fast-Track RPL Machine Operator Assessment Perth | Cailin"
         description="Experienced operator in Perth? Get fast-tracked Recognition of Prior Learning assessments for nationally recognised machine operator tickets."
         path="/rplad"
+        canonicalPath="/rpl"
       />
       {/* Hero Section */}
       <section className="relative py-32 overflow-hidden">

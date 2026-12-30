@@ -92,8 +92,8 @@ const bundles = [
 const benefits = [
   {
     icon: TrendingUp,
-    title: "3x More Employable",
-    description: "Multiple tickets dramatically increase your job opportunities across sites",
+    title: "Multiple Machine Tickets",
+    description: "Practical training on several machines to build your skills and confidence",
   },
   {
     icon: Users,
@@ -117,8 +117,8 @@ const TicketsTraining = () => {
     <Layout>
       
       <SEO
-        title="Training Bundles | Cailin Mining & Civil Perth"
-        description="Multi-ticket training bundles for mining and civil operators. Double or triple your employability with 1:1 instruction on a live mine site."
+        title="Machine Training Bundles Perth | Cailin Mining & Civil"
+        description="Multi-ticket training bundles for mining and civil operators. Gain several nationally recognised machine tickets in Perth with 1:1 instruction on a live mine site."
         path="/courses/bundles"
       />
       {/* Hero Section */}
@@ -128,10 +128,10 @@ const TicketsTraining = () => {
         <div className="relative z-10 container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
             <p className="text-primary font-medium tracking-widest uppercase mb-4">Full Training Programs</p>
-            <h1 className="font-display text-5xl md:text-6xl text-foreground mb-6">Training Bundles</h1>
+            <h1 className="font-display text-5xl md:text-6xl text-foreground mb-6">Training Bundles Perth</h1>
             <p className="text-muted-foreground text-lg mb-8">
-              Double or triple your employment opportunities by bundling your courses. Become 2-3x more employable with
-              multiple machine certifications.
+              Bundle your courses and gain multiple machine certifications, with practical 1:1 training that builds
+              your confidence across different machinery.
             </p>
             <div className="inline-block bg-primary/10 px-8 py-4 rounded-xl">
               <span className="text-primary font-display text-4xl">$2,500</span>
@@ -198,8 +198,8 @@ const TicketsTraining = () => {
           <div className="text-center mb-12">
             <h2 className="font-display text-4xl text-foreground mb-4">Choose Your Bundle</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Each bundle includes multiple machine certifications, 1:1 training on a live mine site, and professional
-              work referrals to help you secure employment.
+              Each bundle includes multiple machine certifications, 1:1 training on a live mine site, and practical
+              hands-on machine time.
             </p>
           </div>
           <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
