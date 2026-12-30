@@ -56,7 +56,7 @@ const faqs = [
   },
   {
     question: "What qualifications do I need to be an excavator operator?",
-    answer: "You need a nationally recognised Statement of Attainment for RIIMPO320F (Conduct civil construction excavator operations) and/or RIIMPO301E (Conduct excavator operations). Our excavator operator training in Perth covers both units. You'll also need a current White Card (construction induction) for most sites. We can guide you through the training process.",
+    answer: "You need a nationally recognised Statement of Attainment for RIIMPO320F (Conduct civil construction excavator operations) and/or RIIMPO301E (Conduct hydraulic excavator operations). Our excavator operator training in Perth covers both units. You'll also need a current White Card (construction induction) for most sites. We can guide you through the training process.",
   },
   {
     question: "How long does excavator operator training take in Perth?",
@@ -171,7 +171,7 @@ const ExcavatorTrainingPerth = () => {
               <p className="text-muted-foreground">
                 Upon completion, you'll receive a nationally recognised Statement of Attainment for 
                 <strong className="text-foreground"> RIIMPO320F</strong> (civil construction excavator operations) and/or 
-                <strong className="text-foreground"> RIIMPO301E</strong> (excavator operations), qualifying you to work as an 
+                <strong className="text-foreground"> RIIMPO301E</strong> (hydraulic excavator operations), qualifying you to work as an 
                 excavator operator across every mine site and civil project in Australia.
               </p>
             </div>

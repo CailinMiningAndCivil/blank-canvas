@@ -58,7 +58,7 @@ const skills = [
 const faqs = [
   {
     question: "What qualification will I receive?",
-    answer: "You'll receive a nationally recognised Statement of Attainment for RIIMPO304E (Conduct front end loader operations).",
+    answer: "You'll receive a nationally recognised Statement of Attainment for RIIMPO304E (Conduct wheel loader operations).",
   },
   {
     question: "Do I need prior experience?",

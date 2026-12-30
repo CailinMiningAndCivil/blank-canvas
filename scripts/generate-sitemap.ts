@@ -52,7 +52,6 @@ const entries: SitemapEntry[] = [
   { path: "/free-return-policy", source: page("FreeReturnPolicy"), changefreq: "yearly", priority: "0.4" },
   { path: "/refresher-training", source: page("RefresherTraining"), changefreq: "monthly", priority: "0.7" },
   { path: "/rigid-haul-truck-application", source: page("RigidHaulTruckApplication"), changefreq: "weekly", priority: "0.8" },
-  { path: "/rigid-haul-truck-booking", source: page("RigidHaulTruckBooking"), changefreq: "weekly", priority: "0.9" },
   { path: "/rigid-haul-truck-schedule", source: page("RigidHaulTruckSchedule"), changefreq: "weekly", priority: "0.7" },
   { path: "/migration", source: page("Migration"), changefreq: "monthly", priority: "0.7" },
   { path: "/privacypolicy", source: page("PrivacyPolicy"), changefreq: "yearly", priority: "0.3" },

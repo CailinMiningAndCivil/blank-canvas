@@ -60,7 +60,7 @@ const skills = [
 const faqs = [
   {
     question: "What qualification will I receive?",
-    answer: "You'll receive a nationally recognised Statement of Attainment for RIIMPO320F (Conduct civil construction excavator operations) and/or RIIMPO301E (Conduct excavator operations) depending on your training path.",
+    answer: "You'll receive a nationally recognised Statement of Attainment for RIIMPO320F (Conduct civil construction excavator operations) and/or RIIMPO301E (Conduct hydraulic excavator operations) depending on your training path.",
   },
   {
     question: "Do I need prior experience?",

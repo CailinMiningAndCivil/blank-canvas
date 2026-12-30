@@ -13,6 +13,8 @@ interface SEOProps {
   type?: "website" | "article";
   publishedAt?: string;
   jsonLd?: object | object[];
+  /** Keep the page reachable but out of search results. */
+  noindex?: boolean;
 }
 
 export const SEO = ({
@@ -24,6 +26,7 @@ export const SEO = ({
   type = "website",
   publishedAt,
   jsonLd,
+  noindex,
 }: SEOProps) => {
   const url = `${SITE_URL}${canonicalPath ?? path}`;
   const ogImage = image
@@ -37,6 +40,7 @@ export const SEO = ({
     <Helmet>
       <title>{title}</title>
       <meta name="description" content={description} />
+      {noindex && <meta name="robots" content="noindex, follow" />}
       <link rel="canonical" href={url} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />

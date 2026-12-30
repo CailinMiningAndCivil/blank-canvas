@@ -58,7 +58,7 @@ const skills = [
 const faqs = [
   {
     question: "What qualification will I receive?",
-    answer: "You'll receive a nationally recognised Statement of Attainment for RIIMPO206D (Conduct water cart operations).",
+    answer: "You'll receive a nationally recognised Statement of Attainment for RIIMPO206D (Conduct bulk water truck operations).",
   },
   {
     question: "What does a watercart operator do?",
