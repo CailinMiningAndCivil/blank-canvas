@@ -39,8 +39,7 @@ const milestones = [
   { year: "2020", event: "Launched mine site training facility" },
   { year: "2021", event: "Launched job placement program" },
   { year: "2023", event: "Leased our own mine site" },
-  { year: "2024", event: "Won Western Australia's Crystal Vision Award" },
-  { year: "2025", event: "Won Australia's Crystal Vision Award in Sydney" },
+  { year: "Recognition", event: "Our director, Niamh Murphy, received the Crystal Vision Award" },
   { year: "2025", event: "Became Registered Training Organisation (RTO 46489)" },
 ];
 
@@ -126,8 +125,8 @@ const About = () => {
               <p className="text-muted-foreground text-sm">Training Ratio</p>
             </div>
             <div>
-              <p className="font-display text-4xl text-primary">2024</p>
-              <p className="text-muted-foreground text-sm">Crystal Vision Award Winner</p>
+              <p className="font-display text-2xl md:text-4xl text-primary">Niamh Murphy</p>
+              <p className="text-muted-foreground text-sm">Our Director — Crystal Vision Award Winner</p>
             </div>
           </div>
         </div>

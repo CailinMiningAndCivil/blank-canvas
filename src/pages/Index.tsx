@@ -53,7 +53,7 @@ const impactStats = [
   { value: "$180M+", label: "Income Generated for Students" },
   { value: "2,000+", label: "Students Trained" },
   { value: "1:1", label: "Training Ratio" },
-  { value: "2024", label: "Crystal Vision Award Winner" },
+  { value: "Niamh Murphy", label: "Our Director — Crystal Vision Award Winner", valueClass: "text-2xl md:text-4xl" },
 ];
 
 const individualMachines = [
@@ -235,7 +235,7 @@ const Index = () => {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {impactStats.map((stat) => (
               <div key={stat.label} className="text-center">
-                <p className="font-display text-4xl md:text-5xl text-primary mb-2">{stat.value}</p>
+                <p className={`font-display ${stat.valueClass ?? "text-4xl md:text-5xl"} text-primary mb-2`}>{stat.value}</p>
                 <p className="text-muted-foreground text-sm md:text-base">{stat.label}</p>
               </div>
             ))}
